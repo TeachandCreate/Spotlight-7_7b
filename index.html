@@ -1,0 +1,3475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 7 - Unit 7a: Streaming Frenzy! 🎬</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #6C63FF;
+  --secondary: #FF6584;
+  --accent: #00C9A7;
+  --warning: #FFB800;
+  --dark: #2D3436;
+  --light: #F8F9FA;
+  --purple-light: #E8E5FF;
+  --pink-light: #FFE5EB;
+  --green-light: #E0FFF8;
+  --yellow-light: #FFF8E1;
+  --blue-light: #E3F2FD;
+  --radius: 20px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.12);
+  --shadow-hover: 0 12px 40px rgba(0,0,0,0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53, #FFC371, #FFE66D);
+  border-radius: var(--radius);
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: headerShine 5s infinite;
+}
+
+@keyframes headerShine {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+}
+
+.header h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.header .subtitle {
+  font-size: 1.8rem;
+  color: rgba(255,255,255,0.95);
+  font-weight: 700;
+  margin-top: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.header .emoji-row {
+  font-size: 2.5rem;
+  margin-top: 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 30px;
+  padding: 15px;
+  background: rgba(255,255,255,0.15);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+}
+
+.nav-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(5px);
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: white;
+  color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.section {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.card h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--primary);
+}
+
+/* Film Cards - NO CROP */
+.film-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin: 25px 0;
+}
+
+.film-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.film-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-hover);
+}
+
+.film-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+}
+
+.film-card .film-info {
+  padding: 20px;
+}
+
+.film-card .film-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.film-card .film-type {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--purple-light);
+  padding: 5px 15px;
+  border-radius: 50px;
+  display: inline-block;
+}
+
+.match-container {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 25px 0;
+}
+
+.match-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 250px;
+}
+
+.match-column h4 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.match-item {
+  padding: 18px 25px;
+  border-radius: 15px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  border: 3px solid transparent;
+  user-select: none;
+}
+
+.match-item:hover {
+  transform: scale(1.05);
+}
+
+.match-item.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 20px rgba(108,99,255,0.3);
+  transform: scale(1.05);
+}
+
+.match-item.correct {
+  background: var(--green-light) !important;
+  border-color: var(--accent) !important;
+  color: #00876A;
+}
+
+.match-item.wrong {
+  background: var(--pink-light) !important;
+  border-color: var(--secondary) !important;
+  color: #D63384;
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  padding: 18px 25px;
+  margin: 10px 0;
+  border: 3px solid #E0E0E0;
+  border-radius: 15px;
+  background: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.quiz-option:hover {
+  border-color: var(--primary);
+  background: var(--purple-light);
+  transform: translateX(5px);
+}
+
+.quiz-option.correct {
+  border-color: var(--accent);
+  background: var(--green-light);
+  color: #00876A;
+}
+
+.quiz-option.wrong {
+  border-color: var(--secondary);
+  background: var(--pink-light);
+  color: #D63384;
+}
+
+.fill-blank {
+  font-size: 1.3rem;
+  line-height: 2.2;
+  margin: 15px 0;
+}
+
+.blank-input {
+  border: none;
+  border-bottom: 3px solid var(--primary);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  width: 150px;
+  text-align: center;
+  background: var(--purple-light);
+  border-radius: 8px 8px 0 0;
+  transition: all 0.3s ease;
+}
+
+.blank-input:focus {
+  outline: none;
+  border-bottom-color: var(--secondary);
+  background: var(--pink-light);
+}
+
+.blank-input.correct {
+  border-bottom-color: var(--accent);
+  background: var(--green-light);
+}
+
+.blank-input.wrong {
+  border-bottom-color: var(--secondary);
+  background: var(--pink-light);
+}
+
+.btn {
+  padding: 15px 35px;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-primary { background: linear-gradient(135deg, var(--primary), #8B5CF6); color: white; }
+.btn-success { background: linear-gradient(135deg, var(--accent), #00E5B8); color: white; }
+.btn-warning { background: linear-gradient(135deg, var(--warning), #FFD54F); color: var(--dark); }
+.btn-danger { background: linear-gradient(135deg, var(--secondary), #FF8A80); color: white; }
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.score-display {
+  text-align: center;
+  padding: 25px;
+  background: linear-gradient(135deg, var(--primary), #8B5CF6);
+  border-radius: var(--radius);
+  color: white;
+  margin: 20px 0;
+}
+
+.score-display .score-number { font-size: 3rem; font-weight: 900; }
+.score-display .score-label { font-size: 1.2rem; font-weight: 600; opacity: 0.9; }
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background: #E0E0E0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 20px 0;
+  padding: 20px;
+  background: var(--yellow-light);
+  border-radius: var(--radius);
+  border: 3px dashed var(--warning);
+}
+
+.word-chip {
+  padding: 12px 22px;
+  background: white;
+  border: 3px solid var(--warning);
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: grab;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.word-chip:hover {
+  background: var(--warning);
+  color: white;
+  transform: scale(1.1);
+}
+
+.word-chip.used {
+  opacity: 0.4;
+  cursor: default;
+  transform: scale(0.95);
+}
+
+.dialogue-box {
+  background: var(--blue-light);
+  border-radius: var(--radius);
+  padding: 25px;
+  margin: 15px 0;
+  border-left: 6px solid var(--primary);
+}
+
+.dialogue-line {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin: 10px 0;
+  padding: 12px 18px;
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.dialogue-line .speaker {
+  font-weight: 800;
+  color: var(--primary);
+  min-width: 80px;
+}
+
+.phrasal-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 15px;
+  margin: 12px 0;
+  border: 3px solid #E0E0E0;
+  transition: all 0.3s ease;
+}
+
+.phrasal-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.phrasal-icon {
+  font-size: 2.5rem;
+  min-width: 50px;
+  text-align: center;
+}
+
+.phrasal-meaning {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #666;
+}
+
+.homework-card {
+  padding: 25px;
+  border-radius: var(--radius);
+  margin: 15px 0;
+  border: 3px solid;
+}
+
+.homework-easy { background: var(--green-light); border-color: var(--accent); }
+.homework-medium { background: var(--yellow-light); border-color: var(--warning); }
+.homework-hard { background: var(--pink-light); border-color: var(--secondary); }
+
+.homework-level {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.homework-task {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  font-weight: 600;
+}
+
+.feedback {
+  padding: 20px;
+  border-radius: var(--radius);
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 15px 0;
+  animation: fadeIn 0.5s ease;
+}
+
+.feedback.success { background: var(--green-light); color: #00876A; border: 3px solid var(--accent); }
+.feedback.error { background: var(--pink-light); color: #D63384; border: 3px solid var(--secondary); }
+
+.vpr-question {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin: 15px 0;
+  box-shadow: var(--shadow);
+  border-left: 6px solid var(--primary);
+}
+
+.vpr-question .q-number {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.vpr-question .q-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.grammar-box {
+  background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+  border: 3px solid var(--warning);
+  border-radius: var(--radius);
+  padding: 25px;
+  margin: 20px 0;
+}
+
+.grammar-box h4 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 15px;
+}
+
+.grammar-example {
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 10px 15px;
+  background: white;
+  border-radius: 10px;
+  margin: 8px 0;
+  border-left: 4px solid var(--warning);
+}
+
+.grammar-highlight {
+  background: var(--warning);
+  color: var(--dark);
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-weight: 800;
+}
+
+.instruction {
+  background: var(--blue-light);
+  border: 3px solid #90CAF9;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 20px 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.instruction .inst-icon {
+  font-size: 1.5rem;
+  margin-right: 10px;
+}
+
+.activity-counter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50px;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.game-cell {
+  aspect-ratio: 1;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, var(--primary), #8B5CF6);
+  color: white;
+}
+
+.game-cell:hover { transform: scale(1.05); }
+.game-cell.revealed { background: white; color: var(--dark); border: 3px solid var(--primary); }
+.game-cell.matched { background: var(--green-light); border: 3px solid var(--accent); color: #00876A; }
+
+.timer {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--warning);
+  text-align: center;
+  padding: 15px;
+  background: var(--yellow-light);
+  border-radius: var(--radius);
+  margin: 15px 0;
+}
+
+.tf-options {
+  display: flex;
+  gap: 15px;
+  margin: 10px 0;
+}
+
+.tf-btn {
+  padding: 12px 30px;
+  border: 3px solid #DDD;
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.tf-btn:hover { transform: scale(1.05); }
+.tf-btn.true-btn:hover { background: var(--green-light); border-color: var(--accent); }
+.tf-btn.false-btn:hover { background: var(--pink-light); border-color: var(--secondary); }
+.tf-btn.correct { background: var(--green-light); border-color: var(--accent); color: #00876A; }
+.tf-btn.wrong { background: var(--pink-light); border-color: var(--secondary); color: #D63384; }
+
+.mc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.emoji-rating {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.emoji-rating span {
+  font-size: 2.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.emoji-rating span:hover { transform: scale(1.3); }
+.emoji-rating span.selected { transform: scale(1.3); filter: drop-shadow(0 0 10px rgba(0,0,0,0.3)); }
+
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* New: Sentence Builder */
+.sentence-builder-area {
+  padding: 20px;
+  background: var(--light);
+  border-radius: var(--radius);
+  min-height: 80px;
+  margin: 15px 0;
+  border: 3px dashed #CCC;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.sentence-builder-area .word-slot {
+  padding: 12px 20px;
+  background: var(--primary);
+  color: white;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.sentence-builder-area .word-slot:hover {
+  background: var(--secondary);
+  transform: scale(1.05);
+}
+
+/* New: Hangman */
+.hangman-container {
+  text-align: center;
+}
+
+.hangman-display {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 15px;
+  margin: 20px 0;
+  color: var(--primary);
+}
+
+.hangman-lives {
+  font-size: 2rem;
+  margin: 10px 0;
+}
+
+.letter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.letter-btn {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--primary);
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: white;
+  color: var(--primary);
+  transition: all 0.3s ease;
+}
+
+.letter-btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: white;
+  transform: scale(1.1);
+}
+
+.letter-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.letter-btn.correct-letter {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.letter-btn.wrong-letter {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: white;
+}
+
+/* New: Bingo */
+.bingo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.bingo-cell {
+  padding: 15px;
+  background: var(--purple-light);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bingo-cell:hover {
+  border-color: var(--primary);
+  transform: scale(1.05);
+}
+
+.bingo-cell.marked {
+  background: var(--green-light);
+  border-color: var(--accent);
+  color: #00876A;
+}
+
+.bingo-cell.bingo-cell {
+  background: var(--yellow-light);
+  border-color: var(--warning);
+  color: var(--dark);
+}
+
+/* New: Quiz Show */
+.quiz-show-q {
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: white;
+  border-radius: var(--radius);
+  margin: 20px 0;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quiz-show-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.quiz-show-opt {
+  padding: 20px;
+  border: 3px solid;
+  border-radius: 15px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.quiz-show-opt.opt-a { border-color: #FF6B6B; background: #FFF0F0; color: #C0392B; }
+.quiz-show-opt.opt-b { border-color: #4ECDC4; background: #F0FFFE; color: #16A085; }
+.quiz-show-opt.opt-c { border-color: #45B7D1; background: #F0F8FF; color: #2980B9; }
+.quiz-show-opt.opt-d { border-color: #96CEB4; background: #F0FFF0; color: #27AE60; }
+
+.quiz-show-opt:hover { transform: scale(1.05); }
+.quiz-show-opt.show-correct { background: var(--green-light) !important; border-color: var(--accent) !important; }
+.quiz-show-opt.show-wrong { background: var(--pink-light) !important; border-color: var(--secondary) !important; }
+
+/* New: Categorization */
+.category-zone {
+  padding: 20px;
+  border-radius: var(--radius);
+  margin: 15px 0;
+  min-height: 100px;
+  border: 3px dashed;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.category-zone.drag-over {
+  background: rgba(108,99,255,0.1);
+  border-style: solid;
+}
+
+.category-zone h4 {
+  width: 100%;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.category-comedy { background: var(--green-light); border-color: var(--accent); }
+.category-action { background: var(--pink-light); border-color: var(--secondary); }
+.category-fantasy { background: var(--purple-light); border-color: var(--primary); }
+.category-romance { background: var(--yellow-light); border-color: var(--warning); }
+
+/* New: Crossword style */
+.crossword-grid {
+  display: inline-grid;
+  gap: 3px;
+  margin: 20px auto;
+}
+
+.crossword-cell {
+  width: 45px;
+  height: 45px;
+  border: 2px solid #333;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: white;
+}
+
+.crossword-cell.black {
+  background: #333;
+  border-color: #333;
+}
+
+.crossword-cell input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-family: 'Nunito', sans-serif;
+  text-transform: uppercase;
+  background: transparent;
+}
+
+.crossword-cell input:focus {
+  outline: 3px solid var(--primary);
+  background: var(--purple-light);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: var(--light); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--primary), #8B5CF6); border-radius: 6px; }
+
+@media (max-width: 768px) {
+  .header h1 { font-size: 2rem; }
+  .header .subtitle { font-size: 1.2rem; }
+  .film-grid { grid-template-columns: 1fr; }
+  .match-container { flex-direction: column; align-items: center; }
+  .card { padding: 20px; }
+  .card h2 { font-size: 1.5rem; }
+  .mc-grid { grid-template-columns: 1fr; }
+  .quiz-show-options { grid-template-columns: 1fr; }
+  .game-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>🎬 Streaming Frenzy!</h1>
+    <div class="subtitle">Spotlight 7 — Unit 7a</div>
+    <div class="emoji-row">🎥 🎭 🎬 🍿 </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-btn active" onclick="showSection('vocabulary')">📚 Vocabulary</button>
+    <button class="nav-btn" onclick="showSection('games')">🎮 Games</button>
+    <button class="nav-btn" onclick="showSection('more-games')">🎯 More Games</button>
+    <button class="nav-btn" onclick="showSection('grammar')">📝 Grammar</button>
+    <button class="nav-btn" onclick="showSection('vpr')">📋 ВПР</button>
+    <button class="nav-btn" onclick="showSection('speaking')">🗣️ Speaking</button>
+    <button class="nav-btn" onclick="showSection('homework')">🏠 Homework</button>
+  </div>
+
+  <!-- ==================== VOCABULARY ==================== -->
+  <div id="vocabulary" class="section active">
+    <div class="card">
+      <h2>🎬 Film Types — Match Films to Genres</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Click on a film card first, then click on the correct genre!
+      </div>
+      
+      <div class="film-grid" id="filmGrid">
+        <div class="film-card" onclick="selectFilm(this, 'Indiana Jones')">
+          <img src="https://image.qwenlm.ai/public_source/56fa16a1-4c63-449e-af8b-17348f1ed5e7/1489505f7-4a85-4c77-afb2-25b74d66b40c.png" alt="Indiana Jones">
+          <div class="film-info">
+            <div class="film-title">Indiana Jones</div>
+            <div class="film-type">?</div>
+          </div>
+        </div>
+        <div class="film-card" onclick="selectFilm(this, 'Avengers: Age of Ultron')">
+          <img src="https://image.qwenlm.ai/public_source/56fa16a1-4c63-449e-af8b-17348f1ed5e7/17f78bcdb-d9dd-44b2-bd4e-dd6be629f435.png" alt="Avengers">
+          <div class="film-info">
+            <div class="film-title">Avengers: Age of Ultron</div>
+            <div class="film-type">?</div>
+          </div>
+        </div>
+        <div class="film-card" onclick="selectFilm(this, 'Frozen')">
+          <img src="https://image.qwenlm.ai/public_source/56fa16a1-4c63-449e-af8b-17348f1ed5e7/15e8489f6-34a6-430a-b657-828c5b0d8277.png" alt="Frozen">
+          <div class="film-info">
+            <div class="film-title">Frozen</div>
+            <div class="film-type">?</div>
+          </div>
+        </div>
+        <div class="film-card" onclick="selectFilm(this, 'Romeo and Juliet')">
+          <img src="https://image.qwenlm.ai/public_source/56fa16a1-4c63-449e-af8b-17348f1ed5e7/19f4502f2-6018-47c6-a2c2-cc89d740978b.png" alt="Romeo and Juliet">
+          <div class="film-info">
+            <div class="film-title">Romeo and Juliet</div>
+            <div class="film-type">?</div>
+          </div>
+        </div>
+        <div class="film-card" onclick="selectFilm(this, 'Spectre')">
+          <img src="https://image.qwenlm.ai/public_source/56fa16a1-4c63-449e-af8b-17348f1ed5e7/1cd630e60-c146-4bfd-99e8-6095eabde9b7.png" alt="Spectre">
+          <div class="film-info">
+            <div class="film-title">Spectre</div>
+            <div class="film-type">?</div>
+          </div>
+        </div>
+        <div class="film-card" onclick="selectFilm(this, 'Maleficent')">
+          <img src="https://image.qwenlm.ai/public_source/56fa16a1-4c63-449e-af8b-17348f1ed5e7/1cd0cab73-aac4-45bf-a98c-36364ffebeaf.png" alt="Maleficent">
+          <div class="film-info">
+            <div class="film-title">Maleficent</div>
+            <div class="film-type">?</div>
+          </div>
+        </div>
+        <div class="film-card" onclick="selectFilm(this, 'Night at the Museum')">
+          <img src="https://image.qwenlm.ai/public_source/56fa16a1-4c63-449e-af8b-17348f1ed5e7/1742d4ee6-780b-495e-a6f5-44609d68527a.png" alt="Night at the Museum">
+          <div class="film-info">
+            <div class="film-title">Night at the Museum</div>
+            <div class="film-type">?</div>
+          </div>
+        </div>
+        <div class="film-card" onclick="selectFilm(this, 'The Secret of Kells')">
+          <img src="https://image.qwenlm.ai/public_source/56fa16a1-4c63-449e-af8b-17348f1ed5e7/1fa738cf1-64df-46aa-ba06-ac964438393e.png" alt="The Secret of Kells">
+          <div class="film-info">
+            <div class="film-title">The Secret of Kells</div>
+            <div class="film-type">?</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-container">
+        <div class="match-column">
+          <h4>🎯 Film Types</h4>
+          <div class="match-item" style="background: var(--purple-light);" onclick="selectType(this, 'adventure')">🏔️ Adventure</div>
+          <div class="match-item" style="background: var(--blue-light);" onclick="selectType(this, 'science fiction')">🚀 Science Fiction</div>
+          <div class="match-item" style="background: var(--pink-light);" onclick="selectType(this, 'animation')">🎨 Animation</div>
+          <div class="match-item" style="background: var(--yellow-light);" onclick="selectType(this, 'fantasy')">🧙 Fantasy</div>
+          <div class="match-item" style="background: var(--green-light);" onclick="selectType(this, 'romance')">💕 Romance</div>
+          <div class="match-item" style="background: #FFF3E0;" onclick="selectType(this, 'action')">💥 Action</div>
+          <div class="match-item" style="background: #F3E5F5;" onclick="selectType(this, 'comedy')">😄 Comedy</div>
+        </div>
+      </div>
+
+      <div id="filmMatchFeedback"></div>
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-primary" onclick="resetFilmMatch()">🔄 Reset</button>
+        <span class="activity-counter" id="filmMatchScore" style="color:var(--dark); background:var(--purple-light); margin-left:10px;">Score: 0/8</span>
+      </div>
+    </div>
+
+    <!-- Reviews Matching -->
+    <div class="card">
+      <h2>📝 Match Reviews to Films</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Read each review and match it to the correct film!
+      </div>
+      
+      <div class="review-match-container" id="reviewMatchContainer" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:20px 0;">
+        <div class="match-column" id="reviewColumn">
+          <h4>📖 Reviews</h4>
+          <div class="review-text" id="review1" style="font-size:1rem; cursor:pointer;" onclick="selectReview(1)">
+            <strong>Review A:</strong> "... is a romantic film after W. Shakespeare's tragedy. It's directed by Carlo Carlei and starring Hailee Steinfeld and Douglas Booth."
+          </div>
+          <div class="review-text" id="review2" style="font-size:1rem; cursor:pointer;" onclick="selectReview(2)">
+            <strong>Review B:</strong> "... is an action film directed by Joss Whedon and starring Robert Downey Jr. It's full of suspense and action."
+          </div>
+        </div>
+        <div class="match-column" id="filmForReviewColumn">
+          <h4>🎬 Films</h4>
+          <div class="match-item" style="background: var(--pink-light);" onclick="matchReview(1, 'Romeo and Juliet')">Romeo and Juliet</div>
+          <div class="match-item" style="background: var(--blue-light);" onclick="matchReview(1, 'Avengers')">Avengers: Age of Ultron</div>
+          <div class="match-item" style="background: var(--purple-light);" onclick="matchReview(2, 'Romeo and Juliet')">Romeo and Juliet</div>
+          <div class="match-item" style="background: var(--yellow-light);" onclick="matchReview(2, 'Avengers')">Avengers: Age of Ultron</div>
+        </div>
+      </div>
+      <div id="reviewFeedback"></div>
+    </div>
+
+    <!-- Vocabulary Definitions Quiz -->
+    <div class="card">
+      <h2>📖 Vocabulary — Choose the Correct Word</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Choose the correct film type for each definition!
+      </div>
+
+      <div id="vocabDefQuiz">
+        <div class="vpr-question">
+          <div class="q-number">1</div>
+          <div class="q-text">A film that makes you laugh and feel happy:</div>
+          <div class="mc-grid">
+            <button class="quiz-option" onclick="checkVocabDef(this, true)">comedy</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">horror</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">romance</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">drama</button>
+          </div>
+        </div>
+        <div class="vpr-question">
+          <div class="q-number">2</div>
+          <div class="q-text">A film with imaginary worlds, magic, and supernatural events:</div>
+          <div class="mc-grid">
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">science fiction</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, true)">fantasy</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">adventure</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">thriller</button>
+          </div>
+        </div>
+        <div class="vpr-question">
+          <div class="q-number">3</div>
+          <div class="q-text">A film made with drawn or computer-generated images:</div>
+          <div class="mc-grid">
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">documentary</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">comedy</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, true)">animation</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">romance</button>
+          </div>
+        </div>
+        <div class="vpr-question">
+          <div class="q-number">4</div>
+          <div class="q-text">A film that is exciting and usually takes place in exotic locations:</div>
+          <div class="mc-grid">
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">drama</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">horror</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">fantasy</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, true)">adventure</button>
+          </div>
+        </div>
+        <div class="vpr-question">
+          <div class="q-number">5</div>
+          <div class="q-text">A film about a love story between two people:</div>
+          <div class="mc-grid">
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">comedy</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, true)">romance</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">science fiction</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">animation</button>
+          </div>
+        </div>
+        <div class="vpr-question">
+          <div class="q-number">6</div>
+          <div class="q-text">A film that is intended to frighten the audience:</div>
+          <div class="mc-grid">
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">comedy</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, true)">horror</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">romance</button>
+            <button class="quiz-option" onclick="checkVocabDef(this, false)">animation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sentence Builder Activity -->
+    <div class="card">
+      <h2>🔨 Activity: Build a Sentence</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Click on the words in the correct order to build a sentence about films!
+      </div>
+
+      <div id="sentenceBuilder1">
+        <p style="font-size:1.2rem; font-weight:700; margin-bottom:10px;">Build this sentence: <em>"Frozen is an animated film made by Disney."</em></p>
+        <div class="sentence-builder-area" id="sb-area-1"></div>
+        <div style="text-align:center; margin:15px 0;">
+          <div id="sb-words-1" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+            <span class="word-slot" onclick="addToSentence(1, this)">Frozen</span>
+            <span class="word-slot" onclick="addToSentence(1, this)">by</span>
+            <span class="word-slot" onclick="addToSentence(1, this)">is</span>
+            <span class="word-slot" onclick="addToSentence(1, this)">Disney</span>
+            <span class="word-slot" onclick="addToSentence(1, this)">film</span>
+            <span class="word-slot" onclick="addToSentence(1, this)">an</span>
+            <span class="word-slot" onclick="addToSentence(1, this)">animated</span>
+            <span class="word-slot" onclick="addToSentence(1, this)">made</span>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <button class="btn btn-success" onclick="checkSentence(1, 'Frozen is an animated film made by Disney')">✅ Check</button>
+          <button class="btn btn-warning" onclick="resetSentence(1)" style="margin-left:10px;">🔄 Reset</button>
+        </div>
+        <div id="sb-feedback-1"></div>
+      </div>
+
+      <div id="sentenceBuilder2" style="margin-top:30px;">
+        <p style="font-size:1.2rem; font-weight:700; margin-bottom:10px;">Build this sentence: <em>"The streets were covered with snow."</em></p>
+        <div class="sentence-builder-area" id="sb-area-2"></div>
+        <div style="text-align:center; margin:15px 0;">
+          <div id="sb-words-2" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+            <span class="word-slot" onclick="addToSentence(2, this)">with</span>
+            <span class="word-slot" onclick="addToSentence(2, this)">covered</span>
+            <span class="word-slot" onclick="addToSentence(2, this)">The</span>
+            <span class="word-slot" onclick="addToSentence(2, this)">snow</span>
+            <span class="word-slot" onclick="addToSentence(2, this)">were</span>
+            <span class="word-slot" onclick="addToSentence(2, this)">streets</span>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <button class="btn btn-success" onclick="checkSentence(2, 'The streets were covered with snow')">✅ Check</button>
+          <button class="btn btn-warning" onclick="resetSentence(2)" style="margin-left:10px;">🔄 Reset</button>
+        </div>
+        <div id="sb-feedback-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7 GAMES ==================== -->
+  <div id="games" class="section">
+    
+    <!-- Game 1: Memory Match -->
+    <div class="card">
+      <h2>🎮 Game 1: Memory Match — Film Types</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Find all matching pairs! Match film titles with their types.
+      </div>
+      <div class="game-grid" id="memoryGrid"></div>
+      <div style="text-align:center; margin-top:15px;">
+        <span class="activity-counter" id="memoryScore" style="color:var(--dark); background:var(--purple-light);">Pairs found: 0/6</span>
+        <span class="activity-counter" id="memoryMoves" style="color:var(--dark); background:var(--purple-light); margin-left:10px;">Moves: 0</span>
+        <button class="btn btn-primary" onclick="initMemoryGame()" style="margin-left:10px;">🔄 New Game</button>
+      </div>
+    </div>
+
+    <!-- Game 2: Word Scramble -->
+    <div class="card">
+      <h2>🎮 Game 2: Word Scramble</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Unscramble the letters to make a film type word!
+      </div>
+      <div style="text-align:center; padding:20px;">
+        <div id="scrambleWord" style="font-size:2.5rem; font-weight:900; color:var(--primary); letter-spacing:8px; margin:20px 0;"></div>
+        <div id="scrambleHint" style="font-size:1.2rem; color:#666; margin:10px 0;"></div>
+        <input type="text" id="scrambleInput" class="blank-input" style="width:250px; font-size:1.5rem;" placeholder="Type your answer...">
+        <div style="margin-top:15px;">
+          <button class="btn btn-success" onclick="checkScramble()">✅ Check</button>
+          <button class="btn btn-warning" onclick="nextScramble()" style="margin-left:10px;">➡️ Next</button>
+        </div>
+        <div id="scrambleFeedback" style="margin-top:15px;"></div>
+      </div>
+      <div style="text-align:center;">
+        <span class="activity-counter" id="scrambleScore" style="color:var(--dark); background:var(--purple-light);">Score: 0/8</span>
+      </div>
+    </div>
+
+    <!-- Game 3: Speed Quiz -->
+    <div class="card">
+      <h2>🎮 Game 3: Speed Quiz ⚡</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Answer as many questions as you can in 60 seconds!
+      </div>
+      <div class="timer" id="speedTimer">⏱️ 60s</div>
+      <div id="speedQuestion" style="font-size:1.5rem; font-weight:700; text-align:center; margin:20px 0;"></div>
+      <div class="mc-grid" id="speedOptions"></div>
+      <div style="text-align:center; margin-top:15px;">
+        <button class="btn btn-warning" id="speedStartBtn" onclick="startSpeedQuiz()">🚀 Start!</button>
+        <span class="activity-counter" id="speedScore" style="color:var(--dark); background:var(--purple-light); margin-left:10px;">Score: 0</span>
+      </div>
+    </div>
+
+    <!-- Game 4: Fill in the Blanks Race -->
+    <div class="card">
+      <h2>🎮 Game 4: Fill in the Blanks Race 🏁</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Complete the sentences with the correct film vocabulary!
+      </div>
+      <div class="fill-blank">
+        1. "Frozen" is a beautiful <input type="text" class="blank-input" id="fb1" data-answer="animation"> film about a princess with ice powers.
+      </div>
+      <div class="fill-blank">
+        2. "Indiana Jones" is an exciting <input type="text" class="blank-input" id="fb2" data-answer="adventure"> film with lots of action.
+      </div>
+      <div class="fill-blank">
+        3. "Romeo and Juliet" is a <input type="text" class="blank-input" id="fb3" data-answer="romance"> film about love.
+      </div>
+      <div class="fill-blank">
+        4. "Maleficent" is a dark <input type="text" class="blank-input" id="fb4" data-answer="fantasy"> film with magic.
+      </div>
+      <div class="fill-blank">
+        5. "Avengers" is a <input type="text" class="blank-input" id="fb5" data-answer="science fiction"> film about superheroes.
+      </div>
+      <div class="fill-blank">
+        6. "Night at the Museum" is a funny <input type="text" class="blank-input" id="fb6" data-answer="comedy"> film.
+      </div>
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-success" onclick="checkFillBlanks()">✅ Check Answers</button>
+        <button class="btn btn-warning" onclick="resetFillBlanks()" style="margin-left:10px;">🔄 Reset</button>
+      </div>
+      <div id="fillBlanksFeedback"></div>
+    </div>
+
+    <!-- Game 5: Film Trivia -->
+    <div class="card">
+      <h2>🎮 Game 5: Film Trivia Challenge 🏆</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Test your knowledge about the films from Unit 7a!
+      </div>
+      <div class="vpr-question" id="triviaQuestion">
+        <div class="q-number" id="triviaNum">Question 1 of 6</div>
+        <div class="q-text" id="triviaText"></div>
+        <div class="mc-grid" id="triviaOptions"></div>
+      </div>
+      <div style="text-align:center; margin-top:15px;">
+        <button class="btn btn-primary" onclick="nextTrivia()">➡️ Next Question</button>
+        <span class="activity-counter" id="triviaScore" style="color:var(--dark); background:var(--purple-light); margin-left:10px;">Score: 0/6</span>
+      </div>
+    </div>
+
+    <!-- Game 6: Genre Sort -->
+    <div class="card">
+      <h2>🎮 Game 6: Genre Sort 📊</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Sort each film description into the correct genre!
+      </div>
+      <div id="genreDescription" style="font-size:1.3rem; font-weight:700; text-align:center; padding:20px; background:var(--purple-light); border-radius:15px; margin:15px 0; min-height:80px; display:flex; align-items:center; justify-content:center;"></div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:15px 0;">
+        <button class="quiz-option" onclick="sortGenre('comedy')" style="text-align:center;">😄 Comedy</button>
+        <button class="quiz-option" onclick="sortGenre('fantasy')" style="text-align:center;">🧙 Fantasy</button>
+        <button class="quiz-option" onclick="sortGenre('adventure')" style="text-align:center;">🏔️ Adventure</button>
+        <button class="quiz-option" onclick="sortGenre('romance')" style="text-align:center;">💕 Romance</button>
+        <button class="quiz-option" onclick="sortGenre('animation')" style="text-align:center;">🎨 Animation</button>
+        <button class="quiz-option" onclick="sortGenre('science fiction')" style="text-align:center;">🚀 Sci-Fi</button>
+      </div>
+      <div style="text-align:center; margin-top:15px;">
+        <span class="activity-counter" id="genreScore" style="color:var(--dark); background:var(--purple-light);">Score: 0/8</span>
+        <button class="btn btn-primary" onclick="initGenreSort()" style="margin-left:10px;">🔄 Restart</button>
+      </div>
+    </div>
+
+    <!-- Game 7: Hangman -->
+    <div class="card">
+      <h2>🎮 Game 7: Film Hangman 🎯</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Guess the film type word! Click letters to guess. You have 6 lives!
+      </div>
+      <div class="hangman-container">
+        <div class="hangman-lives" id="hangmanLives">❤️❤️❤️❤️❤️❤️</div>
+        <div class="hangman-display" id="hangmanWord">_ _ _ _ _</div>
+        <div id="hangmanHint" style="font-size:1.2rem; color:#666; margin:10px 0;"></div>
+        <div class="letter-buttons" id="hangmanLetters"></div>
+        <div id="hangmanFeedback" style="margin-top:15px;"></div>
+        <button class="btn btn-primary" onclick="initHangman()" style="margin-top:15px;">🔄 New Word</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MORE GAMES ==================== -->
+  <div id="more-games" class="section">
+    
+    <!-- Game 8: Quiz Show -->
+    <div class="card">
+      <h2>🎮 Game 8: Quiz Show — Who Wants to Be a Film Expert? 🏆</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Answer the questions and earn points! Each correct answer = 100 points!
+      </div>
+      <div style="text-align:center; margin-bottom:15px;">
+        <span class="activity-counter" id="quizShowScore" style="color:var(--dark); background:var(--yellow-light); font-size:1.3rem;">💰 Score: 0 points</span>
+        <span class="activity-counter" id="quizShowQ" style="color:var(--dark); background:var(--purple-light); margin-left:10px;">Question: 1/8</span>
+      </div>
+      <div class="quiz-show-q" id="quizShowQuestion">Click "Start Quiz" to begin!</div>
+      <div class="quiz-show-options" id="quizShowOptions"></div>
+      <div style="text-align:center;">
+        <button class="btn btn-warning" onclick="startQuizShow()">🎬 Start Quiz!</button>
+      </div>
+    </div>
+
+    <!-- Game 9: Film Bingo -->
+    <div class="card">
+      <h2>🎮 Game 9: Film Bingo 🎯</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> A word will appear. If you have it on your card, click it! Get 3 in a row to win BINGO!
+      </div>
+      <div style="text-align:center; margin:15px 0;">
+        <div id="bingoCallWord" style="font-size:2rem; font-weight:900; color:var(--primary); padding:15px; background:var(--yellow-light); border-radius:15px; margin:10px 0;">Press "Call Word" to start!</div>
+        <button class="btn btn-warning" onclick="callBingoWord()">📢 Call Word</button>
+      </div>
+      <div class="bingo-grid" id="bingoGrid"></div>
+      <div id="bingoFeedback" style="text-align:center; margin-top:15px;"></div>
+      <div style="text-align:center; margin-top:10px;">
+        <button class="btn btn-primary" onclick="initBingo()">🔄 New Card</button>
+      </div>
+    </div>
+
+    <!-- Game 10: Categorization Drag -->
+    <div class="card">
+      <h2>🎮 Game 10: Categorize the Films 📂</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Drag each film into the correct genre category!
+      </div>
+      
+      <div id="categorizeWords" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; padding:15px; background:var(--light); border-radius:15px; margin:15px 0; min-height:60px;">
+        <!-- Words will be populated by JS -->
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:15px; margin:15px 0;">
+        <div class="category-zone category-comedy" id="cat-comedy" ondrop="dropCat(event, 'comedy')" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+          <h4>😄 Comedy</h4>
+        </div>
+        <div class="category-zone category-fantasy" id="cat-fantasy" ondrop="dropCat(event, 'fantasy')" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+          <h4>🧙 Fantasy</h4>
+        </div>
+        <div class="category-zone category-romance" id="cat-romance" ondrop="dropCat(event, 'romance')" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+          <h4>💕 Romance</h4>
+        </div>
+        <div class="category-zone category-action" id="cat-adventure" ondrop="dropCat(event, 'adventure')" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+          <h4>🏔️ Adventure</h4>
+        </div>
+      </div>
+      
+      <div style="text-align:center;">
+        <button class="btn btn-success" onclick="checkCategorize()">✅ Check</button>
+        <button class="btn btn-warning" onclick="initCategorize()" style="margin-left:10px;">🔄 Reset</button>
+      </div>
+      <div id="categorizeFeedback"></div>
+    </div>
+
+    <!-- Game 11: True or False Challenge -->
+    <div class="card">
+      <h2>🎮 Game 11: True or False Challenge ⚡</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Read each statement and decide if it's TRUE or FALSE!
+      </div>
+
+      <div class="vpr-question">
+        <div class="q-number">1</div>
+        <div class="q-text">"Frozen" is a horror film about a scary princess.</div>
+        <div class="tf-options">
+          <button class="tf-btn true-btn" onclick="checkTFGame(this, false, 'tf1')">True ✅</button>
+          <button class="tf-btn false-btn" onclick="checkTFGame(this, true, 'tf1')">False ❌</button>
+        </div>
+        <div id="tf1-feedback"></div>
+      </div>
+
+      <div class="vpr-question">
+        <div class="q-number">2</div>
+        <div class="q-text">"Indiana Jones" is an adventure film.</div>
+        <div class="tf-options">
+          <button class="tf-btn true-btn" onclick="checkTFGame(this, true, 'tf2')">True ✅</button>
+          <button class="tf-btn false-btn" onclick="checkTFGame(this, false, 'tf2')">False ❌</button>
+        </div>
+        <div id="tf2-feedback"></div>
+      </div>
+
+      <div class="vpr-question">
+        <div class="q-number">3</div>
+        <div class="q-text">"Turn in" means to start a device.</div>
+        <div class="tf-options">
+          <button class="tf-btn true-btn" onclick="checkTFGame(this, false, 'tf3')">True ✅</button>
+          <button class="tf-btn false-btn" onclick="checkTFGame(this, true, 'tf3')">False ❌</button>
+        </div>
+        <div id="tf3-feedback"></div>
+      </div>
+
+      <div class="vpr-question">
+        <div class="q-number">4</div>
+        <div class="q-text">"Maleficent" is a fantasy film with magic.</div>
+        <div class="tf-options">
+          <button class="tf-btn true-btn" onclick="checkTFGame(this, true, 'tf4')">True ✅</button>
+          <button class="tf-btn false-btn" onclick="checkTFGame(this, false, 'tf4')">False ❌</button>
+        </div>
+        <div id="tf4-feedback"></div>
+      </div>
+
+      <div class="vpr-question">
+        <div class="q-number">5</div>
+        <div class="q-text">We use "for" with a specific point in time (e.g., for 2015).</div>
+        <div class="tf-options">
+          <button class="tf-btn true-btn" onclick="checkTFGame(this, false, 'tf5')">True ✅</button>
+          <button class="tf-btn false-btn" onclick="checkTFGame(this, true, 'tf5')">False ❌</button>
+        </div>
+        <div id="tf5-feedback"></div>
+      </div>
+
+      <div class="vpr-question">
+        <div class="q-number">6</div>
+        <div class="q-text">"Romeo and Juliet" is a romance film directed by Carlo Carlei.</div>
+        <div class="tf-options">
+          <button class="tf-btn true-btn" onclick="checkTFGame(this, true, 'tf6')">True ✅</button>
+          <button class="tf-btn false-btn" onclick="checkTFGame(this, false, 'tf6')">False ❌</button>
+        </div>
+        <div id="tf6-feedback"></div>
+      </div>
+
+      <div class="vpr-question">
+        <div class="q-number">7</div>
+        <div class="q-text">The Passive Voice structure is: to be + past participle.</div>
+        <div class="tf-options">
+          <button class="tf-btn true-btn" onclick="checkTFGame(this, true, 'tf7')">True ✅</button>
+          <button class="tf-btn false-btn" onclick="checkTFGame(this, false, 'tf7')">False ❌</button>
+        </div>
+        <div id="tf7-feedback"></div>
+      </div>
+
+      <div class="vpr-question">
+        <div class="q-number">8</div>
+        <div class="q-text">"Night at the Museum" is a fantasy film about a museum where exhibits come alive.</div>
+        <div class="tf-options">
+          <button class="tf-btn true-btn" onclick="checkTFGame(this, true, 'tf8')">True ✅</button>
+          <button class="tf-btn false-btn" onclick="checkTFGame(this, false, 'tf8')">False ❌</button>
+        </div>
+        <div id="tf8-feedback"></div>
+      </div>
+    </div>
+
+    <!-- Game 12: Phrasal Verb Memory -->
+    <div class="card">
+      <h2>🎮 Game 12: Phrasal Verb Match 🔧</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Match each phrasal verb with its meaning! Click a verb, then click its meaning.
+      </div>
+
+      <div class="match-container">
+        <div class="match-column">
+          <h4>🔧 Phrasal Verbs</h4>
+          <div class="match-item" style="background: var(--purple-light);" onclick="selectPV(this, 'turn off')">turn off</div>
+          <div class="match-item" style="background: var(--blue-light);" onclick="selectPV(this, 'turn on')">turn on</div>
+          <div class="match-item" style="background: var(--yellow-light);" onclick="selectPV(this, 'turn in')">turn in</div>
+          <div class="match-item" style="background: var(--pink-light);" onclick="selectPV(this, 'turn into')">turn into</div>
+        </div>
+        <div class="match-column">
+          <h4>📖 Meanings</h4>
+          <div class="match-item" style="background: var(--green-light);" onclick="selectPVMeaning(this, 'to stop a device working')">to stop a device working</div>
+          <div class="match-item" style="background: #F3E5F5;" onclick="selectPVMeaning(this, 'to change into something else')">to change into something else</div>
+          <div class="match-item" style="background: #FFF3E0;" onclick="selectPVMeaning(this, 'to go to bed')">to go to bed</div>
+          <div class="match-item" style="background: #E3F2FD;" onclick="selectPVMeaning(this, 'to start a device working')">to start a device working</div>
+        </div>
+      </div>
+      <div id="pvMatchFeedback"></div>
+      <div style="text-align:center; margin-top:15px;">
+        <span class="activity-counter" id="pvMatchScore" style="color:var(--dark); background:var(--purple-light);">Score: 0/4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GRAMMAR ==================== -->
+  <div id="grammar" class="section">
+    
+    <div class="card">
+      <h2>📝 Passive Voice — Theory</h2>
+      
+      <div class="grammar-box">
+        <h4>📐 Structure: to be + past participle</h4>
+        <div class="grammar-example">
+          Active: Sam <strong>writes</strong> the letters.
+        </div>
+        <div class="grammar-example">
+          Passive: The letters <span class="grammar-highlight">are written</span> by Sam.
+        </div>
+        <div class="grammar-example">
+          Active: Universal Pictures <strong>made</strong> the film.
+        </div>
+        <div class="grammar-example">
+          Passive: The film <span class="grammar-highlight">was made</span> by Universal Pictures.
+        </div>
+        <div class="grammar-example">
+          Active: Snow <strong>covered</strong> the streets.
+        </div>
+        <div class="grammar-example">
+          Passive: The streets <span class="grammar-highlight">were covered</span> with snow.
+        </div>
+      </div>
+
+      <div class="grammar-box" style="background: linear-gradient(135deg, #E8F5E9, #C8E6C9); border-color: var(--accent);">
+        <h4>📐 Present Perfect vs Past Simple</h4>
+        <div class="grammar-example">
+          <strong>Present Perfect:</strong> We <span class="grammar-highlight">have seen</span> many good films. (experience)
+        </div>
+        <div class="grammar-example">
+          <strong>Past Simple:</strong> We <span class="grammar-highlight">saw</span> a great film last night. (finished time)
+        </div>
+        <div class="grammar-example">
+          <strong>for</strong> + period of time: for twenty years, for a month
+        </div>
+        <div class="grammar-example">
+          <strong>since</strong> + point in time: since 1996, since he was a child
+        </div>
+      </div>
+
+      <div class="grammar-box" style="background: linear-gradient(135deg, #F3E5F5, #E1BEE7); border-color: #9C27B0;">
+        <h4> Phrasal Verbs with "TURN"</h4>
+        <div class="phrasal-card">
+          <div class="phrasal-icon">🔄</div>
+          <div>
+            <strong style="font-size:1.2rem;">turn into</strong>
+            <div class="phrasal-meaning">to change into something different</div>
+          </div>
+        </div>
+        <div class="phrasal-card">
+          <div class="phrasal-icon"></div>
+          <div>
+            <strong style="font-size:1.2rem;">turn off</strong>
+            <div class="phrasal-meaning">to make a device stop working / switch off</div>
+          </div>
+        </div>
+        <div class="phrasal-card">
+          <div class="phrasal-icon">🛏️</div>
+          <div>
+            <strong style="font-size:1.2rem;">turn in</strong>
+            <div class="phrasal-meaning">to go to bed</div>
+          </div>
+        </div>
+        <div class="phrasal-card">
+          <div class="phrasal-icon">💡</div>
+          <div>
+            <strong style="font-size:1.2rem;">turn on</strong>
+            <div class="phrasal-meaning">to make a device start working / switch on</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Passive Voice Practice -->
+    <div class="card">
+      <h2>✍️ Passive Voice — Exercise 1</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Open the brackets and make sentences with the Passive Voice.
+      </div>
+
+      <div class="vpr-question">
+        <div class="q-number">1</div>
+        <div class="q-text">Comedies <input type="text" class="blank-input" id="pv1" data-answer="are watched" style="width:200px;"> by millions of people.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">2</div>
+        <div class="q-text">My brother <input type="text" class="blank-input" id="pv2" data-answer="was scared" style="width:200px;"> by horror films when he was young.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">3</div>
+        <div class="q-text">In "Night at the Museum" many objects <input type="text" class="blank-input" id="pv3" data-answer="are shown" style="width:200px;"> on the screen.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">4</div>
+        <div class="q-text">Shakespeare's plays <input type="text" class="blank-input" id="pv4" data-answer="are staged" style="width:200px;"> all over the world.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">5</div>
+        <div class="q-text">"Romeo and Juliet" <input type="text" class="blank-input" id="pv5" data-answer="was made" style="width:200px;"> in 2013. It <input type="text" class="blank-input" id="pv6" data-answer="was directed" style="width:200px;"> by Carlo Carlei.</div>
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-success" onclick="checkPassiveVoice()">✅ Check Answers</button>
+        <button class="btn btn-warning" onclick="resetPassiveVoice()" style="margin-left:10px;">🔄 Reset</button>
+      </div>
+      <div id="passiveFeedback"></div>
+    </div>
+
+    <!-- Present Perfect vs Past Simple -->
+    <div class="card">
+      <h2>📝 Present Perfect or Past Simple — Exercise 2</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Put the verbs in brackets into the Present Perfect or the Past Simple.
+      </div>
+
+      <div class="vpr-question">
+        <div class="q-number">1</div>
+        <div class="q-text">We <input type="text" class="blank-input" id="tense1" data-answer="watched" style="width:180px;"> (watch) a new comedy last night.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">2</div>
+        <div class="q-text">...you (ever/watch) a thriller? — Have you <input type="text" class="blank-input" id="tense2" data-answer="ever watched" style="width:200px;"> a thriller?</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">3</div>
+        <div class="q-text">They <input type="text" class="blank-input" id="tense3" data-answer="have just finished" style="width:250px;"> (just/finish) making the movie.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">4</div>
+        <div class="q-text">We <input type="text" class="blank-input" id="tense4" data-answer="have already seen" style="width:250px;"> (already/see) that film.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">5</div>
+        <div class="q-text">He <input type="text" class="blank-input" id="tense5" data-answer="started" style="width:180px;"> (start) reading yesterday.</div>
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-success" onclick="checkTenses()">✅ Check Answers</button>
+        <button class="btn btn-warning" onclick="resetTenses()" style="margin-left:10px;">🔄 Reset</button>
+      </div>
+      <div id="tensesFeedback"></div>
+    </div>
+
+    <!-- For/Since -->
+    <div class="card">
+      <h2>⏰ For or Since — Exercise 3</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Complete with <strong>for</strong> or <strong>since</strong>.
+      </div>
+
+      <div class="vpr-question">
+        <div class="q-number">1</div>
+        <div class="q-text">He has been an actor <input type="text" class="blank-input" id="fs1" data-answer="for" style="width:100px;"> twenty years.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">2</div>
+        <div class="q-text">She has known him <input type="text" class="blank-input" id="fs2" data-answer="since" style="width:100px;"> 1996.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">3</div>
+        <div class="q-text">Brian has lived in Oslo <input type="text" class="blank-input" id="fs3" data-answer="since" style="width:100px;"> he was a child.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">4</div>
+        <div class="q-text">They have worked in the film industry <input type="text" class="blank-input" id="fs4" data-answer="for" style="width:100px;"> fifty years.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">5</div>
+        <div class="q-text">She's been upset <input type="text" class="blank-input" id="fs5" data-answer="since" style="width:100px;"> last night.</div>
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-success" onclick="checkForSince()">✅ Check Answers</button>
+        <button class="btn btn-warning" onclick="resetForSince()" style="margin-left:10px;">🔄 Reset</button>
+      </div>
+      <div id="forSinceFeedback"></div>
+    </div>
+
+    <!-- Phrasal Verbs -->
+    <div class="card">
+      <h2>🔧 Phrasal Verbs — Exercise 4</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Complete with: <strong>turn into, turn off, turn in, turn on</strong>.
+      </div>
+
+      <div class="vpr-question">
+        <div class="q-number">1</div>
+        <div class="q-text">I'm very tired. I think I'll <input type="text" class="blank-input" id="ph1" data-answer="turn in" style="width:150px;">.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">2</div>
+        <div class="q-text"><input type="text" class="blank-input" id="ph2" data-answer="Turn off" style="width:150px;"> the lights when you leave, please.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">3</div>
+        <div class="q-text">In "Shrek", Fiona <input type="text" class="blank-input" id="ph3" data-answer="turns into" style="width:180px;"> an ogress at midnight.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">4</div>
+        <div class="q-text">Please, <input type="text" class="blank-input" id="ph4" data-answer="turn on" style="width:150px;"> the radio. I want to hear the news.</div>
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-success" onclick="checkPhrasal()">✅ Check Answers</button>
+        <button class="btn btn-warning" onclick="resetPhrasal()" style="margin-left:10px;">🔄 Reset</button>
+      </div>
+      <div id="phrasalFeedback"></div>
+    </div>
+  </div>
+
+  <!-- ==================== VPR ==================== -->
+  <div id="vpr" class="section">
+    
+    <div class="card">
+      <h2>📋 ВПР Format — Unit 7a</h2>
+      <div class="instruction">
+        <span class="inst-icon">📌</span> Exercises in VPR format. Read carefully and choose correct answers!
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📖 Reading Comprehension</h2>
+      
+      <div style="background:var(--blue-light); border-radius:var(--radius); padding:25px; margin:20px 0; border-left:6px solid var(--primary);">
+        <h3 style="font-size:1.5rem; font-weight:800; margin-bottom:15px;">🎬 Netflix Night</h3>
+        <p style="font-size:1.15rem; line-height:2; font-weight:600;">
+          Tony and Adam are two teenage boys who love watching films. Last Friday evening, they decided to spend the night watching films on Netflix. Tony found a great film called "The Letter to the King" and suggested watching it. Adam didn't know anything about the film, but Tony explained that it was an excellent fantasy series. Adam checked the reviews and found that it was really a great film. They also talked about other streaming services like Amazon, Apple TV+, and Disney+. Adam's favourite streaming service is Amazon. In the end, they decided to watch "Once Upon a Time" because they had already seen five episodes of the first season. They both love fantasy films and were excited to continue watching the series.
+        </p>
+      </div>
+
+      <h3 style="font-size:1.4rem; font-weight:800; margin:20px 0 15px;">Task 1: True or False</h3>
+      
+      <div class="vpr-question">
+        <div class="q-number">1</div>
+        <div class="q-text">Tony and Adam watched films on Amazon.</div>
+        <div class="tf-options">
+          <button class="tf-btn true-btn" onclick="checkTF(this, false, 'vpr1')">True ✅</button>
+          <button class="tf-btn false-btn" onclick="checkTF(this, true, 'vpr1')">False ❌</button>
+        </div>
+        <div id="vpr1-feedback"></div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">2</div>
+        <div class="q-text">"The Letter to the King" is a comedy series.</div>
+        <div class="tf-options">
+          <button class="tf-btn true-btn" onclick="checkTF(this, false, 'vpr2')">True ✅</button>
+          <button class="tf-btn false-btn" onclick="checkTF(this, true, 'vpr2')">False ❌</button>
+        </div>
+        <div id="vpr2-feedback"></div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">3</div>
+        <div class="q-text">Adam's favourite streaming service is Amazon.</div>
+        <div class="tf-options">
+          <button class="tf-btn true-btn" onclick="checkTF(this, true, 'vpr3')">True ✅</button>
+          <button class="tf-btn false-btn" onclick="checkTF(this, false, 'vpr3')">False ❌</button>
+        </div>
+        <div id="vpr3-feedback"></div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">4</div>
+        <div class="q-text">They decided to watch "Once Upon a Time" in the end.</div>
+        <div class="tf-options">
+          <button class="tf-btn true-btn" onclick="checkTF(this, true, 'vpr4')">True ✅</button>
+          <button class="tf-btn false-btn" onclick="checkTF(this, false, 'vpr4')">False ❌</button>
+        </div>
+        <div id="vpr4-feedback"></div>
+      </div>
+
+      <h3 style="font-size:1.4rem; font-weight:800; margin:20px 0 15px;">Task 2: Multiple Choice</h3>
+
+      <div class="vpr-question">
+        <div class="q-number">5</div>
+        <div class="q-text">What type of series is "The Letter to the King"?</div>
+        <div class="mc-grid">
+          <button class="quiz-option" onclick="checkVPR(this, false)">A) Comedy</button>
+          <button class="quiz-option" onclick="checkVPR(this, true)">B) Fantasy</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">C) Horror</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">D) Romance</button>
+        </div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">6</div>
+        <div class="q-text">Why did they decide to watch "Once Upon a Time"?</div>
+        <div class="mc-grid">
+          <button class="quiz-option" onclick="checkVPR(this, false)">A) It was new</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">B) Adam suggested it</button>
+          <button class="quiz-option" onclick="checkVPR(this, true)">C) They had already seen five episodes</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">D) It was a comedy</button>
+        </div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">7</div>
+        <div class="q-text">Which streaming services are mentioned?</div>
+        <div class="mc-grid">
+          <button class="quiz-option" onclick="checkVPR(this, false)">A) Netflix, HBO, YouTube</button>
+          <button class="quiz-option" onclick="checkVPR(this, true)">B) Netflix, Amazon, Apple TV+, Disney+</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">C) Amazon, Netflix, Hulu</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">D) Disney+, HBO, Amazon</button>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.4rem; font-weight:800; margin:20px 0 15px;">Task 3: Fill in the Blanks</h3>
+      <div class="word-bank">
+        <span class="word-chip">fantasy</span>
+        <span class="word-chip">reviews</span>
+        <span class="word-chip">streaming</span>
+        <span class="word-chip">Netflix</span>
+        <span class="word-chip">episodes</span>
+        <span class="word-chip">Amazon</span>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">8</div>
+        <div class="q-text">Tony and Adam watched films on <input type="text" class="blank-input" id="vprb1" data-answer="Netflix" style="width:150px;">.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">9</div>
+        <div class="q-text">"The Letter to the King" is a <input type="text" class="blank-input" id="vprb2" data-answer="fantasy" style="width:150px;"> series.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">10</div>
+        <div class="q-text">Adam checked the <input type="text" class="blank-input" id="vprb3" data-answer="reviews" style="width:150px;"> before watching.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">11</div>
+        <div class="q-text">Adam's favourite <input type="text" class="blank-input" id="vprb4" data-answer="streaming" style="width:150px;"> service is Amazon.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">12</div>
+        <div class="q-text">They had already seen five <input type="text" class="blank-input" id="vprb5" data-answer="episodes" style="width:150px;"> of the first season.</div>
+      </div>
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-success" onclick="checkVPRBlanks()">✅ Check All</button>
+      </div>
+      <div id="vprBlanksFeedback"></div>
+    </div>
+
+    <!-- Grammar VPR -->
+    <div class="card">
+      <h2>📝 Grammar — VPR</h2>
+      <div class="vpr-question">
+        <div class="q-number">1</div>
+        <div class="q-text">"Frozen" <input type="text" class="blank-input" id="g1" data-answer="was made" style="width:180px;"> (make) by Disney in 2013.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">2</div>
+        <div class="q-text">I <input type="text" class="blank-input" id="g2" data-answer="have never seen" style="width:220px;"> (never/see) a film like this before.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">3</div>
+        <div class="q-text">She has lived in London <input type="text" class="blank-input" id="g3" data-answer="since" style="width:120px;"> 2015.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">4</div>
+        <div class="q-text">The streets <input type="text" class="blank-input" id="g4" data-answer="were covered" style="width:200px;"> (cover) with snow last winter.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">5</div>
+        <div class="q-text">He has been a film director <input type="text" class="blank-input" id="g5" data-answer="for" style="width:120px;"> ten years.</div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">6</div>
+        <div class="q-text">Please, <input type="text" class="blank-input" id="g6" data-answer="turn off" style="width:150px;"> the TV. It's time to sleep.</div>
+      </div>
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-success" onclick="checkGrammarVPR()">✅ Check</button>
+        <button class="btn btn-warning" onclick="resetGrammarVPR()" style="margin-left:10px;">🔄 Reset</button>
+      </div>
+      <div id="grammarVPRFeedback"></div>
+    </div>
+
+    <!-- Vocabulary VPR -->
+    <div class="card">
+      <h2>📚 Vocabulary — VPR</h2>
+      <div class="vpr-question">
+        <div class="q-number">1</div>
+        <div class="q-text">A film that frightens the audience:</div>
+        <div class="mc-grid">
+          <button class="quiz-option" onclick="checkVPR(this, false)">A) comedy</button>
+          <button class="quiz-option" onclick="checkVPR(this, true)">B) horror</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">C) romance</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">D) drama</button>
+        </div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">2</div>
+        <div class="q-text">A film about future technology and space:</div>
+        <div class="mc-grid">
+          <button class="quiz-option" onclick="checkVPR(this, false)">A) fantasy</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">B) comedy</button>
+          <button class="quiz-option" onclick="checkVPR(this, true)">C) science fiction</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">D) animation</button>
+        </div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">3</div>
+        <div class="q-text">A film with drawn/computer characters:</div>
+        <div class="mc-grid">
+          <button class="quiz-option" onclick="checkVPR(this, true)">A) animation</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">B) documentary</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">C) thriller</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">D) drama</button>
+        </div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">4</div>
+        <div class="q-text">"Turn off" means:</div>
+        <div class="mc-grid">
+          <button class="quiz-option" onclick="checkVPR(this, false)">A) to start a device</button>
+          <button class="quiz-option" onclick="checkVPR(this, true)">B) to stop a device</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">C) to go to bed</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">D) to change into</button>
+        </div>
+      </div>
+      <div class="vpr-question">
+        <div class="q-number">5</div>
+        <div class="q-text">"Turn in" means:</div>
+        <div class="mc-grid">
+          <button class="quiz-option" onclick="checkVPR(this, false)">A) to switch on</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">B) to change</button>
+          <button class="quiz-option" onclick="checkVPR(this, true)">C) to go to bed</button>
+          <button class="quiz-option" onclick="checkVPR(this, false)">D) to switch off</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SPEAKING ==================== -->
+  <div id="speaking" class="section">
+    
+    <div class="card">
+      <h2>🗣️ Speaking — Dialogue Practice</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Fill in the gaps with words from the box.
+      </div>
+
+      <div class="word-bank">
+        <span class="word-chip">found</span>
+        <span class="word-chip">selection</span>
+        <span class="word-chip">prefers</span>
+        <span class="word-chip">episodes</span>
+        <span class="word-chip">reviews</span>
+        <span class="word-chip">heard</span>
+      </div>
+
+      <div class="dialogue-box">
+        <div class="dialogue-line">
+          <span class="speaker">Tony:</span>
+          <span>Hey, Adam! I've <input type="text" class="blank-input" id="sp1" data-answer="found" style="width:120px;"> a great film for us on Kinopoisk.</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Adam:</span>
+          <span>Have you? I didn't know you've got Kinopoisk on your PC.</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Tony:</span>
+          <span>I really enjoy its great <input type="text" class="blank-input" id="sp2" data-answer="selection" style="width:140px;"> of teens.</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Adam:</span>
+          <span>I know. Dad says it's one of the best streaming services. He <input type="text" class="blank-input" id="sp3" data-answer="prefers" style="width:120px;"> it to Amazon, Apple TV+ and Disney+.</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Tony:</span>
+          <span>The Letter to the King. It's just for us, adventure and fantasy fans.</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Adam:</span>
+          <span>That's a perfect choice. But I have already seen five <input type="text" class="blank-input" id="sp4" data-answer="episodes" style="width:130px;"> of the first season. Sorry!</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Tony:</span>
+          <span>Oh no! Any other suggestions, then?</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Adam:</span>
+          <span>Hmm, let's see. How about Once Upon a Time? It's an excellent fantasy series according to the <input type="text" class="blank-input" id="sp5" data-answer="reviews" style="width:120px;">. Do you fancy seeing it?</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker">Tony:</span>
+          <span>Oh, I've <input type="text" class="blank-input" id="sp6" data-answer="heard" style="width:100px;"> about it too. They say it's got really stunning scenes!</span>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-success" onclick="checkSpeaking()">✅ Check</button>
+        <button class="btn btn-warning" onclick="resetSpeaking()" style="margin-left:10px;">🔄 Reset</button>
+      </div>
+      <div id="speakingFeedback"></div>
+    </div>
+
+    <div class="card">
+      <h2>💬 Expressing Preferences</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Rate each genre! Then generate your preference sentence!
+      </div>
+
+      <div class="grammar-box">
+        <h4>🗣️ Suggesting</h4>
+        <div class="grammar-example">Would you like to see...?</div>
+        <div class="grammar-example">Do you fancy (going)...?</div>
+        <div class="grammar-example">How about...?</div>
+      </div>
+      <div class="grammar-box" style="background: linear-gradient(135deg, #E8F5E9, #C8E6C9); border-color: var(--accent);">
+        <h4>🗣️ Responding</h4>
+        <div class="grammar-example">I love/like/enjoy... / I don't mind...</div>
+        <div class="grammar-example">I'd rather... / I'd prefer...</div>
+        <div class="grammar-example">That's a great idea!</div>
+        <div class="grammar-example">I'm not a big fan of... / I hate/can't stand...</div>
+      </div>
+
+      <h3 style="margin:20px 0 15px;">Rate these genres:</h3>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:15px;">
+        <div style="padding:15px; background:var(--purple-light); border-radius:15px;">
+          <strong style="font-size:1.2rem;">🎨 Animation</strong>
+          <div class="emoji-rating" data-genre="animation">
+            <span onclick="rateGenre(this, 1)">😍</span>
+            <span onclick="rateGenre(this, 2)">🙂</span>
+            <span onclick="rateGenre(this, 3)">😐</span>
+            <span onclick="rateGenre(this, 4)">😕</span>
+            <span onclick="rateGenre(this, 5)">😤</span>
+          </div>
+        </div>
+        <div style="padding:15px; background:var(--blue-light); border-radius:15px;">
+          <strong style="font-size:1.2rem;">🏔️ Adventure</strong>
+          <div class="emoji-rating" data-genre="adventure">
+            <span onclick="rateGenre(this, 1)">😍</span>
+            <span onclick="rateGenre(this, 2)">🙂</span>
+            <span onclick="rateGenre(this, 3)">😐</span>
+            <span onclick="rateGenre(this, 4)">😕</span>
+            <span onclick="rateGenre(this, 5)">😤</span>
+          </div>
+        </div>
+        <div style="padding:15px; background:var(--yellow-light); border-radius:15px;">
+          <strong style="font-size:1.2rem;">😄 Comedy</strong>
+          <div class="emoji-rating" data-genre="comedy">
+            <span onclick="rateGenre(this, 1)">😍</span>
+            <span onclick="rateGenre(this, 2)">🙂</span>
+            <span onclick="rateGenre(this, 3)">😐</span>
+            <span onclick="rateGenre(this, 4)">😕</span>
+            <span onclick="rateGenre(this, 5)">😤</span>
+          </div>
+        </div>
+        <div style="padding:15px; background:var(--pink-light); border-radius:15px;">
+          <strong style="font-size:1.2rem;">💕 Romance</strong>
+          <div class="emoji-rating" data-genre="romance">
+            <span onclick="rateGenre(this, 1)">😍</span>
+            <span onclick="rateGenre(this, 2)">🙂</span>
+            <span onclick="rateGenre(this, 3)">😐</span>
+            <span onclick="rateGenre(this, 4)">😕</span>
+            <span onclick="rateGenre(this, 5)">😤</span>
+          </div>
+        </div>
+        <div style="padding:15px; background:var(--green-light); border-radius:15px;">
+          <strong style="font-size:1.2rem;">🚀 Science Fiction</strong>
+          <div class="emoji-rating" data-genre="scifi">
+            <span onclick="rateGenre(this, 1)">😍</span>
+            <span onclick="rateGenre(this, 2)">🙂</span>
+            <span onclick="rateGenre(this, 3)">😐</span>
+            <span onclick="rateGenre(this, 4)">😕</span>
+            <span onclick="rateGenre(this, 5)">😤</span>
+          </div>
+        </div>
+        <div style="padding:15px; background:#F3E5F5; border-radius:15px;">
+          <strong style="font-size:1.2rem;">🧙 Fantasy</strong>
+          <div class="emoji-rating" data-genre="fantasy">
+            <span onclick="rateGenre(this, 1)">😍</span>
+            <span onclick="rateGenre(this, 2)">🙂</span>
+            <span onclick="rateGenre(this, 3)">😐</span>
+            <span onclick="rateGenre(this, 4)">😕</span>
+            <span onclick="rateGenre(this, 5)">😤</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-primary" onclick="generatePreferenceSentence()">💬 Generate a sentence!</button>
+      </div>
+      <div id="preferenceResult" style="font-size:1.3rem; font-weight:700; text-align:center; padding:20px; background:var(--purple-light); border-radius:15px; margin-top:15px; display:none;"></div>
+    </div>
+
+    <div class="card">
+      <h2>✍️ Write a Film Review</h2>
+      <div class="instruction">
+        <span class="inst-icon">💡</span> Think of a film you have seen recently. Write a review (80-90 words).
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:15px; margin:20px 0;">
+        <div>
+          <label style="font-weight:700; font-size:1.1rem;">What is the name/type of the film?</label>
+          <input type="text" id="reviewName" style="width:100%; margin-top:8px;" placeholder="e.g., Frozen — animation/fantasy">
+        </div>
+        <div>
+          <label style="font-weight:700; font-size:1.1rem;">Who is it directed by?</label>
+          <input type="text" id="reviewDirector" style="width:100%; margin-top:8px;" placeholder="e.g., Chris Buck, Jennifer Lee">
+        </div>
+        <div>
+          <label style="font-weight:700; font-size:1.1rem;">Who stars in it?</label>
+          <input type="text" id="reviewStars" style="width:100%; margin-top:8px;" placeholder="e.g., Idina Menzel, Kristen Bell">
+        </div>
+        <div>
+          <label style="font-weight:700; font-size:1.1rem;">What is the film about?</label>
+          <textarea id="reviewAbout" placeholder="Write a short summary..."></textarea>
+        </div>
+        <div>
+          <label style="font-weight:700; font-size:1.1rem;">What do you think of the film?</label>
+          <textarea id="reviewOpinion" placeholder="Write your opinion..."></textarea>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <button class="btn btn-success" onclick="generateReview()">📝 Generate My Review</button>
+      </div>
+      <div id="reviewResult" style="margin-top:20px; display:none;">
+        <div style="background:var(--green-light); border:3px solid var(--accent); border-radius:var(--radius); padding:25px;">
+          <h3 style="font-size:1.4rem; font-weight:800; margin-bottom:15px; color:#00876A;">📝 My Film Review:</h3>
+          <div id="reviewText" style="font-size:1.15rem; line-height:2; font-weight:600;"></div>
+          <div id="reviewWordCount" style="margin-top:10px; font-weight:700; color:var(--primary);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HOMEWORK ==================== -->
+  <div id="homework" class="section">
+    
+    <div class="card">
+      <h2>🏠 Homework — 3 Levels</h2>
+      <div class="instruction">
+        <span class="inst-icon">📌</span> Choose your level! Complete ALL tasks at your chosen level.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="homework-card homework-easy">
+        <div class="homework-level">
+          <span style="font-size:2rem;">🌱</span> Level 1 — Easy (10-15 min)
+        </div>
+        <div class="homework-task">
+          <p><strong>Task 1:</strong> Match 8 films from Unit 7a to their types. Write in your notebook.</p>
+          <p><strong>Task 2:</strong> Write 5 sentences using the Passive Voice (Present or Past Simple).</p>
+          <p><strong>Task 3:</strong> Complete the table with phrasal verbs:</p>
+          <table style="width:100%; border-collapse:collapse; margin:10px 0; font-size:1.1rem;">
+            <tr style="background:var(--accent); color:white;"><th style="padding:10px; border:2px solid var(--accent);">Phrasal Verb</th><th style="padding:10px; border:2px solid var(--accent);">Meaning</th></tr>
+            <tr><td style="padding:10px; border:2px solid #DDD;">turn off</td><td style="padding:10px; border:2px solid #DDD;">?</td></tr>
+            <tr><td style="padding:10px; border:2px solid #DDD;">turn on</td><td style="padding:10px; border:2px solid #DDD;">?</td></tr>
+            <tr><td style="padding:10px; border:2px solid #DDD;">turn in</td><td style="padding:10px; border:2px solid #DDD;">?</td></tr>
+            <tr><td style="padding:10px; border:2px solid #DDD;">turn into</td><td style="padding:10px; border:2px solid #DDD;">?</td></tr>
+          </table>
+          <p><strong>Task 4:</strong> Write 3 sentences with <strong>for</strong> and 3 with <strong>since</strong>.</p>
+          <p><strong>Bonus ⭐:</strong> Draw your favourite film poster and label it in English!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="homework-card homework-medium">
+        <div class="homework-level">
+          <span style="font-size:2rem;">🌿</span> Level 2 — Medium (20-30 min)
+        </div>
+        <div class="homework-task">
+          <p><strong>Task 1:</strong> Write a short film review (80-90 words). Include: name, type, director, stars, plot, opinion. Use Passive Voice at least twice.</p>
+          <p><strong>Task 2:</strong> Transform 8 sentences from Active to Passive:</p>
+          <ol style="margin-left:20px; line-height:2.2;">
+            <li>Disney made "Frozen" in 2013.</li>
+            <li>Millions of people watch comedies.</li>
+            <li>Carlo Carlei directed "Romeo and Juliet".</li>
+            <li>Snow covered the streets.</li>
+            <li>Universal Pictures produced the film.</li>
+            <li>People speak English all over the world.</li>
+            <li>The chef prepared a delicious dinner.</li>
+            <li>They built this museum in 1900.</li>
+          </ol>
+          <p><strong>Task 3:</strong> Write a dialogue (6-8 lines) between two friends discussing which film to watch.</p>
+          <p><strong>Task 4:</strong> Complete with Present Perfect or Past Simple:</p>
+          <div style="background:white; padding:15px; border-radius:10px; margin:10px 0; line-height:2.2;">
+            Last weekend I (1) _____ (watch) three films. I (2) _____ (never/see) so many films in one day before! My friend (3) _____ (recommend) "Avengers" to me last week, so I finally (4) _____ (watch) it. I (5) _____ (already/see) "Frozen" twice this month. My sister (6) _____ (love) it since she was five years old.
+          </div>
+          <p><strong>Bonus ⭐:</strong> Find a film review online (in English) and underline all Passive Voice sentences!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="homework-card homework-hard">
+        <div class="homework-level">
+          <span style="font-size:2rem;">🌳</span> Level 3 — Hard (30-45 min)
+        </div>
+        <div class="homework-task">
+          <p><strong>Task 1:</strong> Write a detailed film review (100-120 words). Include: title, genre, director, actors, plot, opinion, recommendation. Use at least 3 Passive Voice sentences and 2 phrasal verbs with "turn".</p>
+          <p><strong>Task 2:</strong> Create a presentation about "The History of Animation". Include: 5 key facts using Passive Voice, 3 sentences with Present Perfect + for/since, vocabulary from Unit 7a, at least 2 phrasal verbs.</p>
+          <p><strong>Task 3:</strong> Write a comparison essay (100 words): "Comedy vs. Horror — Which is Better?" Use comparative adjectives, Passive Voice, and expressing preferences phrases.</p>
+          <p><strong>Task 4:</strong> Error correction. Find and correct 10 mistakes:</p>
+          <div style="background:white; padding:15px; border-radius:10px; margin:10px 0; line-height:2.2;">
+            "Frozen" are an animation film who was made by Disney in 2013. It is direct by Chris Buck. The story are about two sisters, Elsa and Anna. Elsa have ice powers since she was born. She have lived in the castle for many years. Millions of people has watched this film. It were loved by children all over the world. The music are beautiful and the songs is unforgettable. I has recommended this film to all my friends.
+          </div>
+          <p><strong>Bonus ⭐⭐:</strong> Record a 2-minute video review of your favourite film in English!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>✅ Homework Checklist</h2>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+        <label style="display:flex; align-items:center; gap:10px; padding:12px; background:var(--light); border-radius:10px; cursor:pointer; font-weight:600; font-size:1.1rem;">
+          <input type="checkbox" style="width:20px; height:20px;" onchange="updateHomeworkProgress()"> Film types matching
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; padding:12px; background:var(--light); border-radius:10px; cursor:pointer; font-weight:600; font-size:1.1rem;">
+          <input type="checkbox" style="width:20px; height:20px;" onchange="updateHomeworkProgress()"> Passive Voice sentences
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; padding:12px; background:var(--light); border-radius:10px; cursor:pointer; font-weight:600; font-size:1.1rem;">
+          <input type="checkbox" style="width:20px; height:20px;" onchange="updateHomeworkProgress()"> Phrasal verbs table
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; padding:12px; background:var(--light); border-radius:10px; cursor:pointer; font-weight:600; font-size:1.1rem;">
+          <input type="checkbox" style="width:20px; height:20px;" onchange="updateHomeworkProgress()"> For/Since sentences
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; padding:12px; background:var(--light); border-radius:10px; cursor:pointer; font-weight:600; font-size:1.1rem;">
+          <input type="checkbox" style="width:20px; height:20px;" onchange="updateHomeworkProgress()"> Film review
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; padding:12px; background:var(--light); border-radius:10px; cursor:pointer; font-weight:600; font-size:1.1rem;">
+          <input type="checkbox" style="width:20px; height:20px;" onchange="updateHomeworkProgress()"> Dialogue writing
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; padding:12px; background:var(--light); border-radius:10px; cursor:pointer; font-weight:600; font-size:1.1rem;">
+          <input type="checkbox" style="width:20px; height:20px;" onchange="updateHomeworkProgress()"> Error correction
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; padding:12px; background:var(--light); border-radius:10px; cursor:pointer; font-weight:600; font-size:1.1rem;">
+          <input type="checkbox" style="width:20px; height:20px;" onchange="updateHomeworkProgress()"> Comparison essay
+        </label>
+      </div>
+      <div style="text-align:center; margin-top:20px;">
+        <div class="progress-bar"><div class="progress-fill" id="homeworkProgress" style="width:0%;"></div></div>
+        <span class="activity-counter" id="homeworkPercent" style="color:var(--dark); background:var(--purple-light);">0% complete</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+// ==================== GLOBAL VARIABLES ====================
+let selectedFilm = null;
+let filmMatchScore = 0;
+const filmTypes = {
+  'Indiana Jones': 'adventure',
+  'Avengers: Age of Ultron': 'science fiction',
+  'Frozen': 'animation',
+  'Romeo and Juliet': 'romance',
+  'Spectre': 'action',
+  'Maleficent': 'fantasy',
+  'Night at the Museum': 'comedy',
+  'The Secret of Kells': 'animation'
+};
+
+// ==================== NAVIGATION ====================
+function showSection(sectionId) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(sectionId).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==================== FILM MATCHING ====================
+function selectFilm(card, filmName) {
+  document.querySelectorAll('.film-card').forEach(c => c.style.outline = 'none');
+  card.style.outline = '4px solid var(--primary)';
+  selectedFilm = { card, name: filmName };
+}
+
+function selectType(item, type) {
+  if (!selectedFilm) {
+    showFeedback('filmMatchFeedback', '⚠️ First, click on a film card!', 'error');
+    return;
+  }
+  const correctType = filmTypes[selectedFilm.name];
+  const typeEl = item;
+  
+  if (type === correctType) {
+    typeEl.classList.add('correct');
+    selectedFilm.card.querySelector('.film-type').textContent = type;
+    selectedFilm.card.querySelector('.film-type').style.background = 'var(--green-light)';
+    selectedFilm.card.querySelector('.film-type').style.color = '#00876A';
+    filmMatchScore++;
+    document.getElementById('filmMatchScore').textContent = `Score: ${filmMatchScore}/8`;
+    if (filmMatchScore === 8) {
+      showFeedback('filmMatchFeedback', '🎉 Perfect! All films matched correctly!', 'success');
+      launchConfetti();
+    }
+  } else {
+    typeEl.classList.add('wrong');
+    setTimeout(() => typeEl.classList.remove('wrong'), 1000);
+    showFeedback('filmMatchFeedback', `❌ Try again! "${selectedFilm.name}" is not a ${type} film.`, 'error');
+  }
+  selectedFilm = null;
+  document.querySelectorAll('.film-card').forEach(c => c.style.outline = 'none');
+}
+
+function resetFilmMatch() {
+  filmMatchScore = 0;
+  document.getElementById('filmMatchScore').textContent = 'Score: 0/8';
+  document.querySelectorAll('.film-card').forEach(c => {
+    c.style.outline = 'none';
+    c.querySelector('.film-type').textContent = '?';
+    c.querySelector('.film-type').style.background = 'var(--purple-light)';
+    c.querySelector('.film-type').style.color = 'var(--primary)';
+  });
+  document.querySelectorAll('#typeMatchContainer .match-item, .match-column .match-item').forEach(i => {
+    i.classList.remove('correct', 'wrong');
+  });
+  document.getElementById('filmMatchFeedback').innerHTML = '';
+}
+
+// ==================== REVIEW MATCHING ====================
+let selectedReviewNum = null;
+function selectReview(num) {
+  selectedReviewNum = num;
+  document.getElementById(`review${num}`).style.outline = '4px solid var(--primary)';
+}
+
+function matchReview(reviewNum, filmName) {
+  const correct = (reviewNum === 1 && filmName === 'Romeo and Juliet') || (reviewNum === 2 && filmName === 'Avengers');
+  if (correct) {
+    showFeedback('reviewFeedback', `✅ Correct! Review ${reviewNum} matches "${filmName}"!`, 'success');
+  } else {
+    showFeedback('reviewFeedback', `❌ Not quite. Try again!`, 'error');
+  }
+}
+
+// ==================== VOCABULARY DEFINITIONS ====================
+function checkVocabDef(btn, isCorrect) {
+  const parent = btn.closest('.mc-grid');
+  parent.querySelectorAll('.quiz-option').forEach(b => { b.classList.remove('correct', 'wrong'); b.disabled = true; });
+  if (isCorrect) {
+    btn.classList.add('correct');
+  } else {
+    btn.classList.add('wrong');
+  }
+}
+
+// ==================== MEMORY GAME ====================
+const memoryPairs = [
+  ['🎨 Animation', 'Frozen'],
+  ['🏔️ Adventure', 'Indiana Jones'],
+  ['💕 Romance', 'Romeo & Juliet'],
+  ['🧙 Fantasy', 'Maleficent'],
+  ['😄 Comedy', 'Night Museum'],
+  ['🚀 Sci-Fi', 'Avengers']
+];
+
+let memoryCards = [];
+let memoryFlipped = [];
+let memoryMatched = 0;
+let memoryMoveCount = 0;
+let memoryLocked = false;
+
+function initMemoryGame() {
+  memoryMatched = 0;
+  memoryMoveCount = 0;
+  memoryFlipped = [];
+  memoryLocked = false;
+  document.getElementById('memoryScore').textContent = 'Pairs found: 0/6';
+  document.getElementById('memoryMoves').textContent = 'Moves: 0';
+  
+  let cards = [];
+  memoryPairs.forEach((pair, i) => {
+    cards.push({ text: pair[0], pairId: i });
+    cards.push({ text: pair[1], pairId: i });
+  });
+  cards.sort(() => Math.random() - 0.5);
+  memoryCards = cards;
+  
+  const grid = document.getElementById('memoryGrid');
+  grid.innerHTML = '';
+  cards.forEach((card, index) => {
+    const cell = document.createElement('div');
+    cell.className = 'game-cell';
+    cell.textContent = '❓';
+    cell.dataset.pairId = card.pairId;
+    cell.onclick = () => flipMemoryCard(cell, card);
+    grid.appendChild(cell);
+  });
+}
+
+function flipMemoryCard(cell, card) {
+  if (memoryLocked || cell.classList.contains('revealed') || cell.classList.contains('matched')) return;
+  cell.textContent = card.text;
+  cell.classList.add('revealed');
+  memoryFlipped.push({ cell, card });
+  
+  if (memoryFlipped.length === 2) {
+    memoryMoveCount++;
+    document.getElementById('memoryMoves').textContent = `Moves: ${memoryMoveCount}`;
+    memoryLocked = true;
+    
+    if (memoryFlipped[0].card.pairId === memoryFlipped[1].card.pairId) {
+      memoryFlipped[0].cell.classList.add('matched');
+      memoryFlipped[1].cell.classList.add('matched');
+      memoryMatched++;
+      document.getElementById('memoryScore').textContent = `Pairs found: ${memoryMatched}/6`;
+      memoryFlipped = [];
+      memoryLocked = false;
+      if (memoryMatched === 6) {
+        setTimeout(() => { launchConfetti(); }, 500);
+      }
+    } else {
+      setTimeout(() => {
+        memoryFlipped[0].cell.textContent = '❓';
+        memoryFlipped[1].cell.textContent = '❓';
+        memoryFlipped[0].cell.classList.remove('revealed');
+        memoryFlipped[1].cell.classList.remove('revealed');
+        memoryFlipped = [];
+        memoryLocked = false;
+      }, 1000);
+    }
+  }
+}
+
+// ==================== WORD SCRAMBLE ====================
+const scrambleWords = [
+  { scrambled: 'COMEDY', answer: 'comedy', hint: '😄 A funny film' },
+  { scrambled: 'FANTASY', answer: 'fantasy', hint: '🧙 Magic and imagination' },
+  { scrambled: 'ROMANCE', answer: 'romance', hint: '💕 Love story' },
+  { scrambled: 'HORROR', answer: 'horror', hint: '😱 Scary film' },
+  { scrambled: 'DRAMA', answer: 'drama', hint: '🎭 Serious story' },
+  { scrambled: 'ANIMATION', answer: 'animation', hint: '🎨 Drawn/computer film' },
+  { scrambled: 'ADVENTURE', answer: 'adventure', hint: '🏔️ Exciting journey' },
+  { scrambled: 'FICTION', answer: 'science fiction', hint: '🚀 Future technology (one word)' }
+];
+
+let scrambleIndex = 0;
+let scrambleScoreCount = 0;
+
+function initScramble() {
+  scrambleWords.sort(() => Math.random() - 0.5);
+  scrambleIndex = 0;
+  scrambleScoreCount = 0;
+  showScramble();
+}
+
+function showScramble() {
+  if (scrambleIndex >= scrambleWords.length) {
+    document.getElementById('scrambleWord').textContent = '🎉';
+    document.getElementById('scrambleHint').textContent = `All done! Score: ${scrambleScoreCount}/${scrambleWords.length}`;
+    return;
+  }
+  const word = scrambleWords[scrambleIndex];
+  const scrambled = word.scrambled.split('').sort(() => Math.random() - 0.5).join('');
+  document.getElementById('scrambleWord').textContent = scrambled;
+  document.getElementById('scrambleHint').textContent = `Hint: ${word.hint}`;
+  document.getElementById('scrambleInput').value = '';
+  document.getElementById('scrambleFeedback').innerHTML = '';
+  document.getElementById('scrambleScore').textContent = `Score: ${scrambleScoreCount}/${scrambleWords.length}`;
+}
+
+function checkScramble() {
+  const input = document.getElementById('scrambleInput').value.trim().toLowerCase();
+  const word = scrambleWords[scrambleIndex];
+  if (input === word.answer.toLowerCase()) {
+    scrambleScoreCount++;
+    document.getElementById('scrambleFeedback').innerHTML = '<div class="feedback success">✅ Correct!</div>';
+    setTimeout(() => nextScramble(), 1500);
+  } else {
+    document.getElementById('scrambleFeedback').innerHTML = `<div class="feedback error">❌ The answer is "${word.answer}"</div>`;
+  }
+  document.getElementById('scrambleScore').textContent = `Score: ${scrambleScoreCount}/${scrambleWords.length}`;
+}
+
+function nextScramble() {
+  scrambleIndex++;
+  showScramble();
+}
+
+// ==================== SPEED QUIZ ====================
+const speedQuestions = [
+  { q: '"Frozen" is a type of...', options: ['animation', 'horror', 'comedy', 'drama'], correct: 0 },
+  { q: 'Which word means "scary film"?', options: ['comedy', 'romance', 'horror', 'fantasy'], correct: 2 },
+  { q: '"The Lord of the Rings" is a ... film.', options: ['comedy', 'romance', 'fantasy', 'animation'], correct: 2 },
+  { q: 'Passive: The film ___ by Disney.', options: ['made', 'was made', 'is make', 'makes'], correct: 1 },
+  { q: 'She has lived here ___ 2010.', options: ['for', 'since', 'from', 'during'], correct: 1 },
+  { q: '"Turn off" means to...', options: ['start', 'stop', 'go to bed', 'change'], correct: 1 },
+  { q: '"Night at the Museum" is a ...', options: ['horror', 'romance', 'comedy', 'drama'], correct: 2 },
+  { q: 'They have worked here ___ ten years.', options: ['since', 'for', 'from', 'during'], correct: 1 },
+  { q: '"Indiana Jones" is an ... film.', options: ['animation', 'romance', 'horror', 'adventure'], correct: 3 },
+  { q: 'Passive: The letters ___ written.', options: ['was', 'were', 'are', 'is'], correct: 2 }
+];
+
+let speedIndex = 0;
+let speedCorrect = 0;
+let speedTimerInterval = null;
+let speedTimeLeft = 60;
+
+function startSpeedQuiz() {
+  speedIndex = 0;
+  speedCorrect = 0;
+  speedTimeLeft = 60;
+  document.getElementById('speedStartBtn').style.display = 'none';
+  document.getElementById('speedScore').textContent = 'Score: 0';
+  
+  speedTimerInterval = setInterval(() => {
+    speedTimeLeft--;
+    document.getElementById('speedTimer').textContent = `⏱️ ${speedTimeLeft}s`;
+    if (speedTimeLeft <= 0) {
+      clearInterval(speedTimerInterval);
+      document.getElementById('speedQuestion').textContent = `🏁 Time's up! Score: ${speedCorrect}`;
+      document.getElementById('speedOptions').innerHTML = '';
+      document.getElementById('speedStartBtn').style.display = 'inline-flex';
+      document.getElementById('speedStartBtn').textContent = '🔄 Play Again';
+      if (speedCorrect >= 7) launchConfetti();
+    }
+  }, 1000);
+  showSpeedQuestion();
+}
+
+function showSpeedQuestion() {
+  if (speedIndex >= speedQuestions.length) speedIndex = 0;
+  const q = speedQuestions[speedIndex];
+  document.getElementById('speedQuestion').textContent = q.q;
+  const optionsDiv = document.getElementById('speedOptions');
+  optionsDiv.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt;
+    btn.onclick = () => {
+      if (i === q.correct) {
+        speedCorrect++;
+        btn.classList.add('correct');
+        document.getElementById('speedScore').textContent = `Score: ${speedCorrect}`;
+      } else {
+        btn.classList.add('wrong');
+        optionsDiv.querySelectorAll('.quiz-option')[q.correct].classList.add('correct');
+      }
+      setTimeout(() => { speedIndex++; showSpeedQuestion(); }, 800);
+    };
+    optionsDiv.appendChild(btn);
+  });
+}
+
+// ==================== FILL IN THE BLANKS ====================
+function checkFillBlanks() {
+  let correct = 0;
+  for (let i = 1; i <= 6; i++) {
+    const input = document.getElementById(`fb${i}`);
+    const answer = input.dataset.answer.toLowerCase().trim();
+    const userAnswer = input.value.toLowerCase().trim();
+    input.classList.remove('correct', 'wrong');
+    if (userAnswer === answer || (answer.includes(userAnswer) && userAnswer.length > 3)) {
+      input.classList.add('correct');
+      correct++;
+    } else {
+      input.classList.add('wrong');
+      input.value = answer;
+      input.classList.add('correct');
+    }
+  }
+  if (correct === 6) {
+    showFeedback('fillBlanksFeedback', `🎉 Perfect! ${correct}/6 correct!`, 'success');
+    launchConfetti();
+  } else {
+    showFeedback('fillBlanksFeedback', `${correct}/6 correct. Check the highlighted answers!`, 'error');
+  }
+}
+
+function resetFillBlanks() {
+  for (let i = 1; i <= 6; i++) {
+    const input = document.getElementById(`fb${i}`);
+    input.value = '';
+    input.classList.remove('correct', 'wrong');
+  }
+  document.getElementById('fillBlanksFeedback').innerHTML = '';
+}
+
+// ==================== TRIVIA GAME ====================
+const triviaQuestions = [
+  { q: 'Who directed "Romeo and Juliet" (2013)?', options: ['Carlo Carlei', 'Steven Spielberg', 'James Cameron', 'Tim Burton'], correct: 0 },
+  { q: 'What type of film is "Maleficent"?', options: ['Comedy', 'Fantasy', 'Horror', 'Romance'], correct: 1 },
+  { q: '"The Secret of Kells" is an Irish ... film.', options: ['live-action', 'animation', 'documentary', 'horror'], correct: 1 },
+  { q: 'Which film features Ultron as the villain?', options: ['Frozen', 'Spectre', 'Avengers: Age of Ultron', 'Maleficent'], correct: 2 },
+  { q: 'What happens in "Night at the Museum"?', options: ['A love story', 'Exhibits come alive', 'A space adventure', 'A cooking competition'], correct: 1 },
+  { q: '"Spectre" is a film about...', options: ['A princess', 'James Bond', 'A museum', 'A fairy tale'], correct: 1 }
+];
+
+let triviaIndex = 0;
+let triviaScoreCount = 0;
+
+function showTrivia() {
+  if (triviaIndex >= triviaQuestions.length) {
+    document.getElementById('triviaText').textContent = `🏆 Final score: ${triviaScoreCount}/${triviaQuestions.length}`;
+    document.getElementById('triviaOptions').innerHTML = '';
+    document.getElementById('triviaNum').textContent = 'Game Over!';
+    if (triviaScoreCount >= 4) launchConfetti();
+    return;
+  }
+  const q = triviaQuestions[triviaIndex];
+  document.getElementById('triviaNum').textContent = `Question ${triviaIndex + 1} of ${triviaQuestions.length}`;
+  document.getElementById('triviaText').textContent = q.q;
+  const optionsDiv = document.getElementById('triviaOptions');
+  optionsDiv.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt;
+    btn.onclick = () => {
+      optionsDiv.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+      if (i === q.correct) { btn.classList.add('correct'); triviaScoreCount++; }
+      else { btn.classList.add('wrong'); optionsDiv.querySelectorAll('.quiz-option')[q.correct].classList.add('correct'); }
+      document.getElementById('triviaScore').textContent = `Score: ${triviaScoreCount}/${triviaQuestions.length}`;
+    };
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function nextTrivia() {
+  triviaIndex++;
+  showTrivia();
+}
+
+// ==================== GENRE SORT ====================
+const genreDescriptions = [
+  { desc: 'This film makes you laugh a lot! It has funny characters and jokes.', genre: 'comedy' },
+  { desc: 'This film has magic, wizards, and imaginary creatures.', genre: 'fantasy' },
+  { desc: 'This film is about an exciting journey through dangerous places.', genre: 'adventure' },
+  { desc: 'This film is about a love story between two people.', genre: 'romance' },
+  { desc: 'This film has drawn or computer-generated characters.', genre: 'animation' },
+  { desc: 'This film is about future technology, robots, and space.', genre: 'science fiction' },
+  { desc: 'This film has a lot of fighting, explosions, and stunts.', genre: 'adventure' },
+  { desc: 'This film has a princess, a prince, and a happy ending.', genre: 'romance' }
+];
+
+let genreIndex = 0;
+let genreScoreCount = 0;
+let genreShuffled = [];
+
+function initGenreSort() {
+  genreShuffled = [...genreDescriptions].sort(() => Math.random() - 0.5);
+  genreIndex = 0;
+  genreScoreCount = 0;
+  document.getElementById('genreScore').textContent = 'Score: 0/8';
+  showGenreDescription();
+}
+
+function showGenreDescription() {
+  if (genreIndex >= genreShuffled.length) {
+    document.getElementById('genreDescription').textContent = `🏆 Final score: ${genreScoreCount}/${genreShuffled.length}`;
+    if (genreScoreCount >= 6) launchConfetti();
+    return;
+  }
+  document.getElementById('genreDescription').textContent = genreShuffled[genreIndex].desc;
+}
+
+function sortGenre(genre) {
+  if (genreIndex >= genreShuffled.length) return;
+  const correct = genreShuffled[genreIndex].genre;
+  const buttons = document.querySelectorAll('#genreSortArea .quiz-option, #genreDescription + div .quiz-option');
+  const allBtns = document.querySelectorAll('#genreSortArea + div .quiz-option, #genreDescription').length;
+  
+  // Get buttons from the genre sort area
+  const genreBtns = document.querySelectorAll('[onclick*="sortGenre"]');
+  
+  if (genre === correct) {
+    genreScoreCount++;
+  }
+  
+  genreBtns.forEach(b => {
+    b.classList.remove('correct', 'wrong');
+    if (b.textContent.toLowerCase().includes(genre === 'science fiction' ? 'sci-fi' : genre)) {
+      b.classList.add(genre === correct ? 'correct' : 'wrong');
+    }
+    if (genre !== correct && (b.textContent.toLowerCase().includes(correct === 'science fiction' ? 'sci-fi' : correct))) {
+      b.classList.add('correct');
+    }
+  });
+  
+  document.getElementById('genreScore').textContent = `Score: ${genreScoreCount}/${genreShuffled.length}`;
+  
+  setTimeout(() => {
+    genreIndex++;
+    genreBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+    showGenreDescription();
+  }, 1200);
+}
+
+// ==================== HANGMAN ====================
+const hangmanWords = [
+  { word: 'COMEDY', hint: '😄 A funny film type' },
+  { word: 'FANTASY', hint: '🧙 Magic and imagination' },
+  { word: 'HORROR', hint: '😱 A scary film type' },
+  { word: 'ROMANCE', hint: '💕 A love story film' },
+  { word: 'DRAMA', hint: '🎭 A serious emotional film' },
+  { word: 'ACTION', hint: '💥 Exciting fights and stunts' },
+  { word: 'ANIMATION', hint: '🎨 Drawn or computer film' },
+  { word: 'ADVENTURE', hint: '🏔️ Exciting journey film' }
+];
+
+let hangmanWord = '';
+let hangmanGuessed = [];
+let hangmanLives = 6;
+let hangmanWon = false;
+
+function initHangman() {
+  const rw = hangmanWords[Math.floor(Math.random() * hangmanWords.length)];
+  hangmanWord = rw.word;
+  hangmanGuessed = [];
+  hangmanLives = 6;
+  hangmanWon = false;
+  document.getElementById('hangmanHint').textContent = rw.hint;
+  document.getElementById('hangmanFeedback').innerHTML = '';
+  updateHangmanDisplay();
+  createLetterButtons();
+}
+
+function updateHangmanDisplay() {
+  let display = '';
+  for (let letter of hangmanWord) {
+    display += hangmanGuessed.includes(letter) ? letter + ' ' : '_ ';
+  }
+  document.getElementById('hangmanWord').textContent = display.trim();
+  
+  let hearts = '';
+  for (let i = 0; i < hangmanLives; i++) hearts += '❤️';
+  for (let i = hangmanLives; i < 6; i++) hearts += '🖤';
+  document.getElementById('hangmanLives').textContent = hearts;
+  
+  // Check win
+  let won = true;
+  for (let letter of hangmanWord) {
+    if (!hangmanGuessed.includes(letter)) { won = false; break; }
+  }
+  if (won && !hangmanWon) {
+    hangmanWon = true;
+    document.getElementById('hangmanFeedback').innerHTML = '<div class="feedback success">🎉 You won! The word was "' + hangmanWord + '"!</div>';
+    launchConfetti();
+  }
+  if (hangmanLives <= 0 && !hangmanWon) {
+    hangmanWon = true;
+    document.getElementById('hangmanFeedback').innerHTML = '<div class="feedback error">💀 Game over! The word was "' + hangmanWord + '"</div>';
+  }
+}
+
+function createLetterButtons() {
+  const container = document.getElementById('hangmanLetters');
+  container.innerHTML = '';
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for (let letter of letters) {
+    const btn = document.createElement('button');
+    btn.className = 'letter-btn';
+    btn.textContent = letter;
+    btn.onclick = () => guessLetter(letter, btn);
+    container.appendChild(btn);
+  }
+}
+
+function guessLetter(letter, btn) {
+  if (hangmanWon || hangmanGuessed.includes(letter)) return;
+  hangmanGuessed.push(letter);
+  btn.disabled = true;
+  
+  if (hangmanWord.includes(letter)) {
+    btn.classList.add('correct-letter');
+  } else {
+    btn.classList.add('wrong-letter');
+    hangmanLives--;
+  }
+  updateHangmanDisplay();
+}
+
+// ==================== QUIZ SHOW ====================
+const quizShowQuestions = [
+  { q: 'What does "turn in" mean?', options: ['To start a device', 'To go to bed', 'To change into', 'To stop a device'], correct: 1 },
+  { q: 'Which film is a comedy?', options: ['Frozen', 'Spectre', 'Night at the Museum', 'Maleficent'], correct: 2 },
+  { q: 'We use "since" with...', options: ['A period of time', 'A point in time', 'A question', 'An exclamation'], correct: 1 },
+  { q: '"Maleficent" is what type of film?', options: ['Romance', 'Comedy', 'Horror', 'Fantasy'], correct: 3 },
+  { q: 'Passive: The film ___ by Disney.', options: ['is making', 'was made', 'makes', 'made'], correct: 1 },
+  { q: '"Indiana Jones" is an ___ film.', options: ['animation', 'romance', 'horror', 'adventure'], correct: 3 },
+  { q: 'Which is NOT a streaming service?', options: ['Netflix', 'Amazon', 'YouTube', 'Kinopoisk'], correct: 3 },
+  { q: '"Turn off" the opposite is...', options: ['Turn in', 'Turn on', 'Turn into', 'Turn up'], correct: 1 }
+];
+
+let quizShowIndex = 0;
+let quizShowPoints = 0;
+
+function startQuizShow() {
+  quizShowIndex = 0;
+  quizShowPoints = 0;
+  quizShowQuestions.sort(() => Math.random() - 0.5);
+  showQuizShowQuestion();
+}
+
+function showQuizShowQuestion() {
+  if (quizShowIndex >= quizShowQuestions.length) {
+    document.getElementById('quizShowQuestion').textContent = `🏆 Final Score: ${quizShowPoints} points!`;
+    document.getElementById('quizShowOptions').innerHTML = '';
+    document.getElementById('quizShowQ').textContent = 'Game Over!';
+    if (quizShowPoints >= 600) launchConfetti();
+    return;
+  }
+  
+  const q = quizShowQuestions[quizShowIndex];
+  document.getElementById('quizShowQuestion').textContent = q.q;
+  document.getElementById('quizShowQ').textContent = `Question: ${quizShowIndex + 1}/${quizShowQuestions.length}`;
+  
+  const optDiv = document.getElementById('quizShowOptions');
+  optDiv.innerHTML = '';
+  const optClasses = ['opt-a', 'opt-b', 'opt-c', 'opt-d'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = `quiz-show-opt ${optClasses[i]}`;
+    btn.textContent = opt;
+    btn.onclick = () => {
+      optDiv.querySelectorAll('.quiz-show-opt').forEach(b => b.style.pointerEvents = 'none');
+      if (i === q.correct) {
+        btn.classList.add('show-correct');
+        quizShowPoints += 100;
+        document.getElementById('quizShowScore').textContent = `💰 Score: ${quizShowPoints} points`;
+      } else {
+        btn.classList.add('show-wrong');
+        optDiv.querySelectorAll('.quiz-show-opt')[q.correct].classList.add('show-correct');
+      }
+      setTimeout(() => { quizShowIndex++; showQuizShowQuestion(); }, 1500);
+    };
+    optDiv.appendChild(btn);
+  });
+}
+
+// ==================== BINGO ====================
+const bingoWords = ['COMEDY', 'DRAMA', 'HORROR', 'ROMANCE', 'ACTION', 'FANTASY', 'ANIMATION', 'ADVENTURE', 'SCI-FI'];
+let bingoCard = [];
+let bingoMarked = [];
+let bingoCalledWord = '';
+
+function initBingo() {
+  bingoCard = [];
+  bingoMarked = [];
+  const shuffled = [...bingoWords].sort(() => Math.random() - 0.5);
+  bingoCard = shuffled.slice(0, 9);
+  bingoMarked = new Array(9).fill(false);
+  
+  const grid = document.getElementById('bingoGrid');
+  grid.innerHTML = '';
+  bingoCard.forEach((word, i) => {
+    const cell = document.createElement('div');
+    cell.className = 'bingo-cell';
+    cell.textContent = word;
+    cell.onclick = () => markBingo(i);
+    grid.appendChild(cell);
+  });
+  
+  document.getElementById('bingoCallWord').textContent = 'Press "Call Word" to start!';
+  document.getElementById('bingoFeedback').innerHTML = '';
+}
+
+function callBingoWord() {
+  const remaining = bingoWords.filter(w => w !== bingoCalledWord);
+  bingoCalledWord = remaining[Math.floor(Math.random() * remaining.length)];
+  document.getElementById('bingoCallWord').textContent = `📢 "${bingoCalledWord}"`;
+}
+
+function markBingo(index) {
+  if (bingoCard[index] === bingoCalledWord) {
+    bingoMarked[index] = true;
+    const cells = document.querySelectorAll('.bingo-cell');
+    cells[index].classList.add('marked');
+    
+    // Check for bingo (3 in a row)
+    const wins = [
+      [0,1,2],[3,4,5],[6,7,8], // rows
+      [0,3,6],[1,4,7],[2,5,8], // cols
+      [0,4,8],[2,4,6] // diagonals
+    ];
+    
+    for (let win of wins) {
+      if (win.every(i => bingoMarked[i])) {
+        document.getElementById('bingoFeedback').innerHTML = '<div class="feedback success">🎉 BINGO! You won!</div>';
+        launchConfetti();
+        return;
+      }
+    }
+  } else if (bingoCalledWord) {
+    const cells = document.querySelectorAll('.bingo-cell');
+    cells[index].classList.add('bingo-cell');
+    setTimeout(() => cells[index].classList.remove('bingo-cell'), 1000);
+  }
+}
+
+// ==================== CATEGORIZE ====================
+const categorizeItems = [
+  { word: 'Frozen', category: 'animation' },
+  { word: 'Maleficent', category: 'fantasy' },
+  { word: 'Romeo & Juliet', category: 'romance' },
+  { word: 'Indiana Jones', category: 'adventure' },
+  { word: 'Night at Museum', category: 'comedy' },
+  { word: 'Avengers', category: 'adventure' },
+  { word: 'The Secret of Kells', category: 'animation' },
+  { word: 'Spectre', category: 'action' }
+];
+
+let categorizeCorrect = {};
+
+function initCategorize() {
+  categorizeCorrect = {};
+  const container = document.getElementById('categorizeWords');
+  container.innerHTML = '';
+  const shuffled = [...categorizeItems].sort(() => Math.random() - 0.5);
+  
+  shuffled.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 'word-chip';
+    el.textContent = item.word;
+    el.draggable = true;
+    el.dataset.category = item.category;
+    el.dataset.index = i;
+    el.ondragstart = (e) => {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ word: item.word, category: item.category, index: i }));
+    };
+    container.appendChild(el);
+  });
+  
+  ['comedy', 'fantasy', 'romance', 'adventure'].forEach(cat => {
+    const zone = document.getElementById(`cat-${cat}`);
+    zone.querySelectorAll('.word-chip').forEach(c => c.remove());
+  });
+  document.getElementById('categorizeFeedback').innerHTML = '';
+}
+
+function allowDrop(e) { e.preventDefault(); }
+function dragEnter(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+function dragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+
+function dropCat(e, category) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+  
+  const el = document.createElement('div');
+  el.className = 'word-chip';
+  el.textContent = data.word;
+  el.dataset.category = data.category;
+  e.currentTarget.appendChild(el);
+  
+  // Remove from source
+  const source = document.getElementById('categorizeWords');
+  source.querySelectorAll('.word-chip').forEach(c => {
+    if (c.textContent === data.word) c.remove();
+  });
+}
+
+function checkCategorize() {
+  let correct = 0;
+  let total = 0;
+  
+  ['comedy', 'fantasy', 'romance', 'adventure'].forEach(cat => {
+    const zone = document.getElementById(`cat-${cat}`);
+    zone.querySelectorAll('.word-chip').forEach(chip => {
+      total++;
+      if (chip.dataset.category === cat) {
+        chip.style.background = 'var(--green-light)';
+        chip.style.borderColor = 'var(--accent)';
+        correct++;
+      } else {
+        chip.style.background = 'var(--pink-light)';
+        chip.style.borderColor = 'var(--secondary)';
+      }
+    });
+  });
+  
+  const remaining = document.querySelectorAll('#categorizeWords .word-chip').length;
+  total += remaining;
+  
+  if (correct === categorizeItems.length && remaining === 0) {
+    showFeedback('categorizeFeedback', `🎉 Perfect! ${correct}/${categorizeItems.length} correct!`, 'success');
+    launchConfetti();
+  } else {
+    showFeedback('categorizeFeedback', `${correct}/${categorizeItems.length} correct. ${remaining} items still unsorted!`, 'error');
+  }
+}
+
+// ==================== TRUE/FALSE GAME ====================
+function checkTFGame(btn, isCorrect, id) {
+  const parent = btn.closest('.tf-options');
+  parent.querySelectorAll('.tf-btn').forEach(b => { b.classList.remove('correct', 'wrong'); b.disabled = true; });
+  
+  if (isCorrect) {
+    btn.classList.add('correct');
+    document.getElementById(`${id}-feedback`).innerHTML = '<div class="feedback success" style="font-size:1rem;">✅ Correct!</div>';
+  } else {
+    btn.classList.add('wrong');
+    document.getElementById(`${id}-feedback`).innerHTML = '<div class="feedback error" style="font-size:1rem;">❌ Wrong answer!</div>';
+  }
+}
+
+// ==================== PHRASAL VERB MATCH ====================
+let selectedPV = null;
+let pvMatchScore = 0;
+const pvPairs = {
+  'turn off': 'to stop a device working',
+  'turn on': 'to start a device working',
+  'turn in': 'to go to bed',
+  'turn into': 'to change into something else'
+};
+
+function selectPV(item, verb) {
+  document.querySelectorAll('.match-column:first-child .match-item').forEach(i => i.classList.remove('selected'));
+  item.classList.add('selected');
+  selectedPV = { item, verb };
+}
+
+function selectPVMeaning(item, meaning) {
+  if (!selectedPV) return;
+  
+  if (pvPairs[selectedPV.verb] === meaning) {
+    item.classList.add('correct');
+    selectedPV.item.classList.add('correct');
+    selectedPV.item.classList.remove('selected');
+    pvMatchScore++;
+    document.getElementById('pvMatchScore').textContent = `Score: ${pvMatchScore}/4`;
+    if (pvMatchScore === 4) {
+      showFeedback('pvMatchFeedback', '🎉 All phrasal verbs matched!', 'success');
+      launchConfetti();
+    }
+  } else {
+    item.classList.add('wrong');
+    setTimeout(() => item.classList.remove('wrong'), 1000);
+  }
+  selectedPV = null;
+}
+
+// ==================== SENTENCE BUILDER ====================
+function addToSentence(num, el) {
+  const area = document.getElementById(`sb-area-${num}`);
+  const clone = el.cloneNode(true);
+  clone.onclick = () => {
+    clone.remove();
+    el.style.opacity = '1';
+    el.style.transform = 'scale(1)';
+  };
+  area.appendChild(clone);
+  el.style.opacity = '0.3';
+  el.style.transform = 'scale(0.95)';
+}
+
+function checkSentence(num, correctSentence) {
+  const area = document.getElementById(`sb-area-${num}`);
+  const words = area.querySelectorAll('.word-slot');
+  let userSentence = '';
+  words.forEach(w => userSentence += w.textContent + ' ');
+  userSentence = userSentence.trim();
+  
+  if (userSentence === correctSentence) {
+    document.getElementById(`sb-feedback-${num}`).innerHTML = '<div class="feedback success">🎉 Perfect sentence!</div>';
+    launchConfetti();
+  } else {
+    document.getElementById(`sb-feedback-${num}`).innerHTML = `<div class="feedback error">❌ Not quite. Try: "${correctSentence}"</div>`;
+  }
+}
+
+function resetSentence(num) {
+  document.getElementById(`sb-area-${num}`).innerHTML = '';
+  document.getElementById(`sb-feedback-${num}`).innerHTML = '';
+  const wordsContainer = document.getElementById(`sb-words-${num}`);
+  wordsContainer.querySelectorAll('.word-slot').forEach(w => {
+    w.style.opacity = '1';
+    w.style.transform = 'scale(1)';
+  });
+}
+
+// ==================== PASSIVE VOICE ====================
+function checkPassiveVoice() {
+  let correct = 0;
+  for (let i = 1; i <= 6; i++) {
+    const input = document.getElementById(`pv${i}`);
+    if (!input) continue;
+    const answer = input.dataset.answer.toLowerCase().trim();
+    const userAnswer = input.value.toLowerCase().trim();
+    input.classList.remove('correct', 'wrong');
+    if (userAnswer === answer || (answer.includes(userAnswer) && userAnswer.length > 2)) {
+      input.classList.add('correct');
+      correct++;
+    } else {
+      input.classList.add('wrong');
+      setTimeout(() => { input.value = input.dataset.answer; input.classList.remove('wrong'); input.classList.add('correct'); }, 2000);
+    }
+  }
+  if (correct === 6) {
+    showFeedback('passiveFeedback', '🎉 Perfect!', 'success');
+    launchConfetti();
+  } else {
+    showFeedback('passiveFeedback', `${correct}/6 correct.`, 'error');
+  }
+}
+
+function resetPassiveVoice() {
+  for (let i = 1; i <= 6; i++) {
+    const input = document.getElementById(`pv${i}`);
+    if (input) { input.value = ''; input.classList.remove('correct', 'wrong'); }
+  }
+  document.getElementById('passiveFeedback').innerHTML = '';
+}
+
+// ==================== TENSES ====================
+function checkTenses() {
+  let correct = 0;
+  for (let i = 1; i <= 5; i++) {
+    const input = document.getElementById(`tense${i}`);
+    const answer = input.dataset.answer.toLowerCase().trim();
+    const userAnswer = input.value.toLowerCase().trim();
+    input.classList.remove('correct', 'wrong');
+    if (userAnswer === answer || (answer.includes(userAnswer) && userAnswer.length > 3)) {
+      input.classList.add('correct');
+      correct++;
+    } else {
+      input.classList.add('wrong');
+      setTimeout(() => { input.value = input.dataset.answer; input.classList.remove('wrong'); input.classList.add('correct'); }, 2000);
+    }
+  }
+  if (correct === 5) {
+    showFeedback('tensesFeedback', '🎉 Excellent!', 'success');
+    launchConfetti();
+  } else {
+    showFeedback('tensesFeedback', `${correct}/5 correct.`, 'error');
+  }
+}
+
+function resetTenses() {
+  for (let i = 1; i <= 5; i++) {
+    const input = document.getElementById(`tense${i}`);
+    input.value = ''; input.classList.remove('correct', 'wrong');
+  }
+  document.getElementById('tensesFeedback').innerHTML = '';
+}
+
+// ==================== FOR/SINCE ====================
+function checkForSince() {
+  let correct = 0;
+  for (let i = 1; i <= 5; i++) {
+    const input = document.getElementById(`fs${i}`);
+    const answer = input.dataset.answer.toLowerCase().trim();
+    const userAnswer = input.value.toLowerCase().trim();
+    input.classList.remove('correct', 'wrong');
+    if (userAnswer === answer) {
+      input.classList.add('correct');
+      correct++;
+    } else {
+      input.classList.add('wrong');
+      setTimeout(() => { input.value = input.dataset.answer; input.classList.remove('wrong'); input.classList.add('correct'); }, 2000);
+    }
+  }
+  if (correct === 5) {
+    showFeedback('forSinceFeedback', '🎉 Perfect!', 'success');
+    launchConfetti();
+  } else {
+    showFeedback('forSinceFeedback', `${correct}/5 correct.`, 'error');
+  }
+}
+
+function resetForSince() {
+  for (let i = 1; i <= 5; i++) {
+    const input = document.getElementById(`fs${i}`);
+    input.value = ''; input.classList.remove('correct', 'wrong');
+  }
+  document.getElementById('forSinceFeedback').innerHTML = '';
+}
+
+// ==================== PHRASAL VERBS ====================
+function checkPhrasal() {
+  let correct = 0;
+  for (let i = 1; i <= 4; i++) {
+    const input = document.getElementById(`ph${i}`);
+    const answer = input.dataset.answer.toLowerCase().trim();
+    const userAnswer = input.value.toLowerCase().trim();
+    input.classList.remove('correct', 'wrong');
+    if (userAnswer === answer || (answer.includes(userAnswer) && userAnswer.length > 3)) {
+      input.classList.add('correct');
+      correct++;
+    } else {
+      input.classList.add('wrong');
+      setTimeout(() => { input.value = input.dataset.answer; input.classList.remove('wrong'); input.classList.add('correct'); }, 2000);
+    }
+  }
+  if (correct === 4) {
+    showFeedback('phrasalFeedback', '🎉 Excellent!', 'success');
+    launchConfetti();
+  } else {
+    showFeedback('phrasalFeedback', `${correct}/4 correct.`, 'error');
+  }
+}
+
+function resetPhrasal() {
+  for (let i = 1; i <= 4; i++) {
+    const input = document.getElementById(`ph${i}`);
+    input.value = ''; input.classList.remove('correct', 'wrong');
+  }
+  document.getElementById('phrasalFeedback').innerHTML = '';
+}
+
+// ==================== VPR FUNCTIONS ====================
+function checkTF(btn, isCorrect, id) {
+  const parent = btn.closest('.tf-options');
+  parent.querySelectorAll('.tf-btn').forEach(b => { b.classList.remove('correct', 'wrong'); b.disabled = true; });
+  if (isCorrect) {
+    btn.classList.add('correct');
+    document.getElementById(`${id}-feedback`).innerHTML = '<div class="feedback success" style="font-size:1rem;">✅ Correct!</div>';
+  } else {
+    btn.classList.add('wrong');
+    document.getElementById(`${id}-feedback`).innerHTML = '<div class="feedback error" style="font-size:1rem;">❌ Wrong!</div>';
+  }
+}
+
+function checkVPR(btn, isCorrect) {
+  const parent = btn.closest('.mc-grid');
+  parent.querySelectorAll('.quiz-option').forEach(b => { b.classList.remove('correct', 'wrong'); b.disabled = true; });
+  if (isCorrect) { btn.classList.add('correct'); }
+  else { btn.classList.add('wrong'); }
+}
+
+function checkVPRBlanks() {
+  let correct = 0;
+  for (let i = 1; i <= 5; i++) {
+    const input = document.getElementById(`vprb${i}`);
+    const answer = input.dataset.answer.toLowerCase().trim();
+    const userAnswer = input.value.toLowerCase().trim();
+    input.classList.remove('correct', 'wrong');
+    if (userAnswer === answer) { input.classList.add('correct'); correct++; }
+    else { input.classList.add('wrong'); setTimeout(() => { input.value = input.dataset.answer; input.classList.remove('wrong'); input.classList.add('correct'); }, 2000); }
+  }
+  if (correct === 5) {
+    showFeedback('vprBlanksFeedback', '🎉 Perfect!', 'success');
+    launchConfetti();
+  } else {
+    showFeedback('vprBlanksFeedback', `${correct}/5 correct.`, 'error');
+  }
+}
+
+function checkGrammarVPR() {
+  let correct = 0;
+  for (let i = 1; i <= 6; i++) {
+    const input = document.getElementById(`g${i}`);
+    const answer = input.dataset.answer.toLowerCase().trim();
+    const userAnswer = input.value.toLowerCase().trim();
+    input.classList.remove('correct', 'wrong');
+    if (userAnswer === answer || (answer.includes(userAnswer) && userAnswer.length > 3)) {
+      input.classList.add('correct'); correct++;
+    } else {
+      input.classList.add('wrong');
+      setTimeout(() => { input.value = input.dataset.answer; input.classList.remove('wrong'); input.classList.add('correct'); }, 2000);
+    }
+  }
+  if (correct === 6) {
+    showFeedback('grammarVPRFeedback', '🎉 Perfect!', 'success');
+    launchConfetti();
+  } else {
+    showFeedback('grammarVPRFeedback', `${correct}/6 correct.`, 'error');
+  }
+}
+
+function resetGrammarVPR() {
+  for (let i = 1; i <= 6; i++) {
+    const input = document.getElementById(`g${i}`);
+    input.value = ''; input.classList.remove('correct', 'wrong');
+  }
+  document.getElementById('grammarVPRFeedback').innerHTML = '';
+}
+
+// ==================== SPEAKING ====================
+function checkSpeaking() {
+  let correct = 0;
+  for (let i = 1; i <= 6; i++) {
+    const input = document.getElementById(`sp${i}`);
+    const answer = input.dataset.answer.toLowerCase().trim();
+    const userAnswer = input.value.toLowerCase().trim();
+    input.classList.remove('correct', 'wrong');
+    if (userAnswer === answer || (answer.includes(userAnswer) && userAnswer.length > 3)) {
+      input.classList.add('correct'); correct++;
+    } else {
+      input.classList.add('wrong');
+      setTimeout(() => { input.value = input.dataset.answer; input.classList.remove('wrong'); input.classList.add('correct'); }, 2000);
+    }
+  }
+  if (correct === 6) {
+    showFeedback('speakingFeedback', '🎉 Perfect dialogue!', 'success');
+    launchConfetti();
+  } else {
+    showFeedback('speakingFeedback', `${correct}/6 correct.`, 'error');
+  }
+}
+
+function resetSpeaking() {
+  for (let i = 1; i <= 6; i++) {
+    const input = document.getElementById(`sp${i}`);
+    input.value = ''; input.classList.remove('correct', 'wrong');
+  }
+  document.getElementById('speakingFeedback').innerHTML = '';
+}
+
+// ==================== PREFERENCE RATING ====================
+let genreRatings = {};
+
+function rateGenre(el, rating) {
+  const container = el.closest('.emoji-rating');
+  const genre = container.dataset.genre;
+  const emojis = container.querySelectorAll('span');
+  emojis.forEach((e, i) => { e.classList.toggle('selected', i < rating); });
+  genreRatings[genre] = rating;
+}
+
+function generatePreferenceSentence() {
+  const result = document.getElementById('preferenceResult');
+  result.style.display = 'block';
+  let sentences = [];
+  const genreNames = { 'animation': 'Animation', 'adventure': 'Adventure films', 'comedy': 'Comedies', 'romance': 'Romance films', 'scifi': 'Science fiction', 'fantasy': 'Fantasy films' };
+  
+  for (let genre in genreRatings) {
+    const rating = genreRatings[genre];
+    const name = genreNames[genre] || genre;
+    if (rating <= 2) sentences.push(`I love ${name}! I'd really enjoy watching them.`);
+    else if (rating === 3) sentences.push(`I don't mind ${name}.`);
+    else sentences.push(`I'm not a big fan of ${name}.`);
+  }
+  
+  if (sentences.length === 0) { result.innerHTML = '👆 Rate some genres first!'; return; }
+  result.innerHTML = `💬 <strong>Your preferences:</strong><br><br>${sentences.join('<br>')}`;
+}
+
+// ==================== FILM REVIEW GENERATOR ====================
+function generateReview() {
+  const name = document.getElementById('reviewName').value || '[Film Name]';
+  const director = document.getElementById('reviewDirector').value || '[Director]';
+  const stars = document.getElementById('reviewStars').value || '[Actors]';
+  const about = document.getElementById('reviewAbout').value || '[Plot summary]';
+  const opinion = document.getElementById('reviewOpinion').value || '[Your opinion]';
+  
+  const review = `<strong>🎬 ${name}</strong><br><br>"${name}" is a film directed by ${director}. It stars ${stars}.<br><br>The film is about ${about}.<br><br>${opinion}<br><br><em>I would recommend this film because it is really worth watching!</em>`;
+  const wordCount = review.replace(/<[^>]*>/g, '').split(/\s+/).length;
+  
+  document.getElementById('reviewText').innerHTML = review;
+  document.getElementById('reviewWordCount').textContent = `📊 Word count: ${wordCount} words`;
+  document.getElementById('reviewResult').style.display = 'block';
+}
+
+// ==================== HOMEWORK PROGRESS ====================
+function updateHomeworkProgress() {
+  const checkboxes = document.querySelectorAll('#homeworkChecklist input[type="checkbox"]');
+  const checked = document.querySelectorAll('#homeworkChecklist input[type="checkbox"]:checked');
+  const percent = Math.round((checked.length / checkboxes.length) * 100);
+  document.getElementById('homeworkProgress').style.width = percent + '%';
+  document.getElementById('homeworkPercent').textContent = `${percent}% complete`;
+  if (percent === 100) launchConfetti();
+}
+
+// ==================== UTILITY ====================
+function showFeedback(elementId, message, type) {
+  document.getElementById(elementId).innerHTML = `<div class="feedback ${type}">${message}</div>`;
+}
+
+function launchConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD', '#98D8C8', '#F7DC6F', '#BB8FCE', '#85C1E9'];
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 2 + 's';
+    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    piece.style.width = (Math.random() * 10 + 5) + 'px';
+    piece.style.height = (Math.random() * 10 + 5) + 'px';
+    container.appendChild(piece);
+  }
+  setTimeout(() => { container.innerHTML = ''; }, 4000);
+}
+
+// ==================== INIT ====================
+window.addEventListener('DOMContentLoaded', () => {
+  initMemoryGame();
+  initScramble();
+  initGenreSort();
+  showTrivia();
+  initHangman();
+  initBingo();
+  initCategorize();
+});
+</script>
+
+</body>
+</html>
+
